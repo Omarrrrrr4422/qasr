@@ -1,0 +1,1415 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0B0B0F" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="قصر المجوهرات" />
+<title>قصر المجوهرات</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<style>
+  html, body, #root { margin:0; padding:0; min-height:100%; background:#0B0B0F; }
+  * { font-family:'Tajawal','Inter',system-ui,sans-serif; }
+  #__loading{position:fixed;inset:0;display:grid;place-items:center;text-align:center;color:#E8B84B;font-size:20px;font-weight:800;background:#0B0B0F;z-index:9999}
+  #__loading small{display:block;color:#8A8A96;font-size:13px;margin-top:12px;font-weight:400}
+</style>
+</head>
+<body>
+<div id="__loading">⟡ قصر المجوهرات<small>جارٍ التحميل…</small></div>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js" crossorigin></script>
+
+<script>
+  // رسالة خطأ واضحة لو فشل تحميل أي مكتبة
+  window.addEventListener('error', function(e){
+    var l=document.getElementById('__loading');
+    if(l && (!window.React || !window.ReactDOM)){
+      l.innerHTML='⚠ تعذّر التحميل<small>تأكد إن الإنترنت شغّال ثم حدّث الصفحة</small>';
+    }
+  }, true);
+</script>
+
+<script type="text/babel" data-presets="react">
+const { useState, useMemo, useEffect, useRef, createContext, useContext } = React;
+function __makeIcon(pascal, kebabName){
+  return function(props){
+    props = props || {};
+    var size = props.size || 24;
+    var rest = {}; for(var k in props){ if(k!=='size') rest[k]=props[k]; }
+    var L = window.lucide || {};
+    var icons = L.icons || L;
+    var node = icons[pascal] || icons[kebabName] || null;
+    var kids = null;
+    if(node){
+      // node ممكن يكون array of [tag, attrs] أو object فيه .iconNode
+      var arr = Array.isArray(node) ? node : (node.iconNode || null);
+      if(arr){ kids = arr.map(function(c,i){ var a=Object.assign({key:i}, c[1]||{}); return React.createElement(c[0], a); }); }
+    }
+    var base = {xmlns:'http://www.w3.org/2000/svg', width:size, height:size, viewBox:'0 0 24 24', fill:'none', stroke:'currentColor', strokeWidth:2, strokeLinecap:'round', strokeLinejoin:'round'};
+    return React.createElement('svg', Object.assign(base, rest), kids);
+  };
+}
+var LayoutDashboard = __makeIcon("LayoutDashboard", "layout-dashboard");
+var Package = __makeIcon("Package", "package");
+var ShoppingCart = __makeIcon("ShoppingCart", "shopping-cart");
+var Truck = __makeIcon("Truck", "truck");
+var ClipboardCheck = __makeIcon("ClipboardCheck", "clipboard-check");
+var FileBarChart = __makeIcon("FileBarChart", "file-bar-chart");
+var Users = __makeIcon("Users", "users");
+var Building2 = __makeIcon("Building2", "building-2");
+var Settings = __makeIcon("Settings", "settings");
+var LogOut = __makeIcon("LogOut", "log-out");
+var Search = __makeIcon("Search", "search");
+var Bell = __makeIcon("Bell", "bell");
+var Plus = __makeIcon("Plus", "plus");
+var Printer = __makeIcon("Printer", "printer");
+var Download = __makeIcon("Download", "download");
+var TrendingUp = __makeIcon("TrendingUp", "trending-up");
+var TrendingDown = __makeIcon("TrendingDown", "trending-down");
+var Coins = __makeIcon("Coins", "coins");
+var Wallet = __makeIcon("Wallet", "wallet");
+var Receipt = __makeIcon("Receipt", "receipt");
+var ScrollText = __makeIcon("ScrollText", "scroll-text");
+var Gem = __makeIcon("Gem", "gem");
+var Globe = __makeIcon("Globe", "globe");
+var X = __makeIcon("X", "x");
+var Check = __makeIcon("Check", "check");
+var AlertTriangle = __makeIcon("AlertTriangle", "alert-triangle");
+var ChevronRight = __makeIcon("ChevronRight", "chevron-right");
+var Trash2 = __makeIcon("Trash2", "trash-2");
+var Edit3 = __makeIcon("Edit3", "edit-3");
+var Eye = __makeIcon("Eye", "eye");
+var ArrowUpRight = __makeIcon("ArrowUpRight", "arrow-up-right");
+var ArrowDownRight = __makeIcon("ArrowDownRight", "arrow-down-right");
+var Scale = __makeIcon("Scale", "scale");
+var BadgePercent = __makeIcon("BadgePercent", "badge-percent");
+var RotateCcw = __makeIcon("RotateCcw", "rotate-ccw");
+var ShieldCheck = __makeIcon("ShieldCheck", "shield-check");
+var Activity = __makeIcon("Activity", "activity");
+var Menu = __makeIcon("Menu", "menu");
+var Calendar = __makeIcon("Calendar", "calendar");
+var DollarSign = __makeIcon("DollarSign", "dollar-sign");
+var Boxes = __makeIcon("Boxes", "boxes");
+var UserCircle = __makeIcon("UserCircle", "user-circle");
+var Lock = __makeIcon("Lock", "lock");
+var Sparkles = __makeIcon("Sparkles", "sparkles");
+var QrCode = __makeIcon("QrCode", "qr-code");
+var ScanLine = __makeIcon("ScanLine", "scan-line");
+var BarcodeIcon = __makeIcon("Barcode", "barcode");
+
+/* ============================ i18n ============================ */
+const I18N = {
+  en: {
+    dir: "ltr", appName: "Qasr Al-Mujawharat", appSub: "Jewelry Palace",
+    dashboard: "Dashboard", inventory: "Inventory", sales: "Sales", purchases: "Purchases",
+    reconciliation: "Daily Close", reports: "Reports", customers: "Customers", suppliers: "Suppliers",
+    branches: "Branches", users: "Users & Roles", settings: "Settings", logout: "Sign out",
+    search: "Search products, invoices, customers…", goldStock: "Gold Inventory", cashBalance: "Cash Balance",
+    dailySales: "Today's Sales", dailyPurch: "Today's Purchases", invoicesToday: "Invoices Today",
+    dailyPL: "Daily Profit / Loss", treasury: "Treasury Balance", goldMove: "Gold Movement",
+    recentTx: "Recent Transactions", grams: "g", goldPrice: "Live Gold Price", perGram: "/g",
+    addItem: "Add Item", sku: "SKU", name: "Item", karat: "Karat", weight: "Weight", supplier: "Supplier",
+    buyPrice: "Cost", sellPrice: "Price", qty: "Qty", value: "Value", status: "Status",
+    inStock: "In stock", low: "Low stock", out: "Out of stock", actions: "Actions",
+    newSale: "New Invoice", customer: "Customer", salesperson: "Salesperson", product: "Product",
+    mfgCharge: "Making", tax: "VAT", discount: "Discount", subtotal: "Subtotal", total: "Total",
+    print: "Print", export: "Export", invoice: "Invoice", date: "Date", paid: "Paid",
+    addProduct: "Add line", noLines: "No items added yet — choose a product to begin.",
+    save: "Save", cancel: "Cancel", confirm: "Confirm", newPurchase: "Register Purchase",
+    purchaseHist: "Purchase History", gramsSoldToday: "Grams sold today", gramsBoughtToday: "Grams bought today",
+    cashIn: "Cash in", cashOut: "Cash out", netPL: "Net profit / loss", closingSummary: "Closing Summary",
+    runClose: "Run Daily Close", thermal: "Thermal Receipt", thankYou: "Thank you for your trust",
+    daily: "Daily", weekly: "Weekly", monthly: "Monthly", annual: "Annual", profit: "Profit",
+    role_admin: "Super Admin", role_manager: "Manager", role_accountant: "Accountant", role_sales: "Salesperson",
+    permissions: "Permissions", branch: "Branch", allBranches: "All branches", consolidated: "Consolidated",
+    activityLog: "Activity Log", auditTrail: "Audit Trail", overview: "Overview",
+    totalValue: "Total Inventory Value", items: "items", lowAlerts: "Low-stock alerts",
+    balance: "Balance", phone: "Phone", account: "Account", returns: "Returns", returnItem: "Return",
+    quick: "Quick actions", viewAll: "View all", close: "Close", outstanding: "Outstanding",
+    welcome: "Welcome back", today: "Today", week: "This week", month: "This month",
+    salesPerf: "Sales Performance", topProducts: "Top Products", byKarat: "Stock by Karat",
+    cashFlow: "Cash Flow", revenue: "Revenue", cost: "Cost", margin: "Margin",
+    notifications: "Notifications", markRead: "Mark all read", noNotif: "You're all caught up.",
+    select: "Select…", currency: "EGP", login: "Sign in", username: "Username", password: "Password",
+    enterStore: "Enter the Palace", demoHint: "Demo — pick a role to explore",
+    movement: "Movement", in: "In", out: "Out", net: "Net", company: "Company",
+    backup: "Last backup", encrypted: "Encrypted at rest", rbac: "Role-based access",
+    addCustomer: "Add Customer", addSupplier: "Add Supplier", email: "Email",
+    salesByDay: "Sales — last 7 days", manage: "Manage", reportType: "Report period",
+    generate: "Generate", printReport: "Print report", treasuryReport: "Treasury",
+    inventoryReport: "Inventory", openingCash: "Opening cash", expectedCash: "Expected cash",
+    countedCash: "Counted cash", variance: "Variance", reconciled: "Reconciled",
+    goldprice: "Gold Price", goldPriceMgmt: "Daily Gold Price", goldPriceDesc: "Set today's price per gram for each karat. Used across invoices, valuation and reports.",
+    updatePrice: "Update prices", priceUpdated: "Prices updated", lastUpdated: "Last updated", notSet: "Not set yet",
+    setPriceFirst: "Set the gold price first so values are calculated correctly.",
+    gramPrice: "Gram price", goldValue: "Gold value",
+    stockWeight: "Stock weight", costPerGram: "Cost / g", pricePerGram: "Price / g",
+    makingPerGram: "Making / g", available: "Available", soldWeight: "Weight sold", lineTotal: "Total",
+    barcode: "Barcode", printLabel: "Print label", auto: "auto", autoGen: "Auto-generated if empty",
+    scanHint: "Scan barcode or type it then press Enter…", add: "Add", orPickManual: "or pick manually…",
+    notFound: "Item not found", alreadyAdded: "already in invoice",
+  },
+  ar: {
+    dir: "rtl", appName: "قصر المجوهرات", appSub: "Jewelry Palace",
+    dashboard: "الرئيسية", inventory: "المخزن", sales: "المبيعات", purchases: "المشتريات",
+    reconciliation: "تقفيل اليومية", reports: "التقارير", customers: "الزباين", suppliers: "الموردين",
+    branches: "الفروع", users: "المستخدمين والصلاحيات", settings: "الإعدادات", logout: "تسجيل خروج",
+    search: "دوّر على صنف، فاتورة، زبون…", goldStock: "مخزون الدهب", cashBalance: "الرصيد النقدي",
+    dailySales: "مبيعات النهارده", dailyPurch: "مشتريات النهارده", invoicesToday: "فواتير النهارده",
+    dailyPL: "مكسب / خسارة النهارده", treasury: "رصيد الخزنة", goldMove: "حركة الدهب",
+    recentTx: "آخر الحركات", grams: "جم", goldPrice: "سعر الدهب اللحظي", perGram: "/جم",
+    addItem: "ضيف صنف", sku: "الكود", name: "الصنف", karat: "العيار", weight: "الوزن", supplier: "المورد",
+    buyPrice: "التكلفة", sellPrice: "السعر", qty: "الكمية", value: "القيمة", status: "الحالة",
+    inStock: "متوفر", low: "مخزون قليل", out: "خلص", actions: "إجراءات",
+    newSale: "فاتورة جديدة", customer: "الزبون", salesperson: "البياع", product: "المنتج",
+    mfgCharge: "المصنعية", tax: "الضريبة", discount: "الخصم", subtotal: "الإجمالي قبل", total: "الإجمالي",
+    print: "طباعة", export: "تصدير", invoice: "فاتورة", date: "التاريخ", paid: "مدفوع",
+    addProduct: "ضيف سطر", noLines: "لسه مفيش أصناف — اختار منتج علشان تبدأ.",
+    save: "حفظ", cancel: "إلغاء", confirm: "تأكيد", newPurchase: "تسجيل شرا",
+    purchaseHist: "سجل المشتريات", gramsSoldToday: "جرامات اتباعت النهارده", gramsBoughtToday: "جرامات اتشرت النهارده",
+    cashIn: "فلوس داخلة", cashOut: "فلوس خارجة", netPL: "صافي المكسب / الخسارة", closingSummary: "ملخص التقفيل",
+    runClose: "اعمل تقفيل اليومية", thermal: "إيصال حراري", thankYou: "شكراً لثقتكم بينا",
+    daily: "يومي", weekly: "أسبوعي", monthly: "شهري", annual: "سنوي", profit: "الأرباح",
+    role_admin: "مدير عام", role_manager: "مدير", role_accountant: "محاسب", role_sales: "بياع",
+    permissions: "الصلاحيات", branch: "الفرع", allBranches: "كل الفروع", consolidated: "مجمّع",
+    activityLog: "سجل النشاط", auditTrail: "مسار المراجعة", overview: "نظرة عامة",
+    totalValue: "إجمالي قيمة المخزن", items: "صنف", lowAlerts: "تنبيهات نقص المخزون",
+    balance: "الرصيد", phone: "التليفون", account: "الحساب", returns: "المرتجعات", returnItem: "إرجاع",
+    quick: "إجراءات سريعة", viewAll: "اعرض الكل", close: "اقفل", outstanding: "مستحق",
+    welcome: "نوّرت تاني", today: "النهارده", week: "الأسبوع ده", month: "الشهر ده",
+    salesPerf: "أداء المبيعات", topProducts: "أكتر المنتجات مبيعاً", byKarat: "المخزون حسب العيار",
+    cashFlow: "التدفق النقدي", revenue: "الإيرادات", cost: "التكلفة", margin: "هامش المكسب",
+    notifications: "الإشعارات", markRead: "علّم الكل كمقروء", noNotif: "مفيش إشعارات جديدة.",
+    select: "اختار…", currency: "ج.م", login: "تسجيل الدخول", username: "اسم المستخدم", password: "كلمة السر",
+    enterStore: "ادخل القصر", demoHint: "تجريبي — اختار دور علشان تستكشف",
+    movement: "الحركة", in: "داخل", out: "خارج", net: "صافي", company: "الشركة",
+    backup: "آخر نسخة احتياطية", encrypted: "مشفّر عند التخزين", rbac: "تحكم بالصلاحيات",
+    addCustomer: "ضيف زبون", addSupplier: "ضيف مورد", email: "الإيميل",
+    salesByDay: "المبيعات — آخر ٧ أيام", manage: "إدارة", reportType: "فترة التقرير",
+    generate: "إنشاء", printReport: "اطبع التقرير", treasuryReport: "الخزنة",
+    inventoryReport: "المخزن", openingCash: "نقدية أول اليوم", expectedCash: "النقد المتوقع",
+    countedCash: "النقد المعدود", variance: "الفرق", reconciled: "تمت المطابقة",
+    goldprice: "سعر الدهب", goldPriceMgmt: "سعر الدهب اليومي", goldPriceDesc: "اكتب سعر جرام الدهب لكل عيار النهارده. النظام بيستخدمه في الفواتير وتقييم المخزن والتقارير.",
+    updatePrice: "حدّث الأسعار", priceUpdated: "اتحدّثت الأسعار", lastUpdated: "آخر تحديث", notSet: "لسه متحطّش",
+    setPriceFirst: "اكتب سعر الدهب الأول علشان الحسابات تطلع صح.",
+    gramPrice: "سعر الجرام", goldValue: "قيمة الدهب",
+    stockWeight: "الوزن المتاح", costPerGram: "تكلفة الجرام", pricePerGram: "سعر الجرام",
+    makingPerGram: "مصنعية الجرام", available: "المتاح", soldWeight: "الوزن المباع", lineTotal: "الإجمالي",
+    barcode: "الباركود", printLabel: "طباعة ملصق", auto: "تلقائي", autoGen: "هيتولّد لوحده لو سيبته فاضي",
+    scanHint: "اعمل اسكان للباركود أو اكتبه ودوس Enter…", add: "إضافة", orPickManual: "أو اختار يدوي…",
+    notFound: "الصنف مش موجود", alreadyAdded: "موجود في الفاتورة",
+  },
+};
+const LangCtx = createContext(null);
+const useT = () => useContext(LangCtx);
+
+/* ============================ Seed Data ============================ */
+const DEFAULT_GOLD = { 24: 0, 21: 0, 18: 0 }; // EGP per gram — يتظبط يدوياً من الصفحة
+const BRANCHES = [
+  { id: "b1", name: { en: "Beni Suef — Al-Riyadi St.", ar: "بني سويف — شارع الرياضي" }, cash: 0, gold: 0 },
+];
+const seedInventory = [];
+const seedCustomers = [];
+const seedSuppliers = [];
+const today = new Date();
+const fmtDate = (d) => d.toLocaleDateString("en-GB");
+const seedSales = [];
+const seedPurchases = [];
+const seedActivity = [];
+
+/* ============================ Helpers ============================ */
+const money = (n, t) => `${Number(n).toLocaleString("en-US", { maximumFractionDigits: 0 })} ${t("currency")}`;
+const g = (n) => `${Number(n).toLocaleString("en-US", { maximumFractionDigits: 1 })}`;
+const karatColor = (k) => (k === 24 ? "#FFD15C" : k === 21 ? "#E8B84B" : "#C9962E");
+
+/* ============================ Reusable UI ============================ */
+function Card({ children, className = "", ...p }) {
+  return <div className={`qm-card ${className}`} {...p}>{children}</div>;
+}
+function Stat({ icon: Icon, label, value, sub, tone = "gold", trend }) {
+  return (
+    <Card className="qm-stat">
+      <div className="qm-stat-top">
+        <span className={`qm-stat-ico tone-${tone}`}><Icon size={18} /></span>
+        {trend != null && (
+          <span className={`qm-trend ${trend >= 0 ? "up" : "down"}`}>
+            {trend >= 0 ? <ArrowUpRight size={13} /> : <ArrowDownRight size={13} />}{Math.abs(trend)}%
+          </span>
+        )}
+      </div>
+      <div className="qm-stat-val">{value}</div>
+      <div className="qm-stat-label">{label}</div>
+      {sub && <div className="qm-stat-sub">{sub}</div>}
+    </Card>
+  );
+}
+function Badge({ children, tone = "gold" }) { return <span className={`qm-badge tone-${tone}`}>{children}</span>; }
+function Barcode({ value = "", height = 38, className = "" }) {
+  // تمثيل بصري لشرائط الباركود مبني على أرقام الكود (Code-128 مبسّط للعرض)
+  const digits = String(value).replace(/\D/g, "") || "00000000";
+  const widths = [];
+  for (let i = 0; i < digits.length; i++) {
+    const n = +digits[i];
+    widths.push({ w: (n % 3) + 1, bar: true });
+    widths.push({ w: (n % 2) + 1, bar: false });
+  }
+  return (
+    <div className={`qm-barcode ${className}`}>
+      <div className="qm-barcode-bars" style={{ height }}>
+        {widths.map((s, i) => (<span key={i} style={{ width: s.w * 2, background: s.bar ? "#111" : "transparent" }} />))}
+      </div>
+      <div className="qm-barcode-num">{value}</div>
+    </div>
+  );
+}
+function Btn({ children, variant = "primary", icon: Icon, ...p }) {
+  return <button className={`qm-btn ${variant}`} {...p}>{Icon && <Icon size={15} />}{children}</button>;
+}
+function Modal({ open, onClose, title, children, wide }) {
+  if (!open) return null;
+  return (
+    <div className="qm-modal-bg" onClick={onClose}>
+      <div className={`qm-modal ${wide ? "wide" : ""}`} onClick={(e) => e.stopPropagation()}>
+        <div className="qm-modal-head">
+          <h3>{title}</h3>
+          <button className="qm-icon-btn" onClick={onClose}><X size={18} /></button>
+        </div>
+        <div className="qm-modal-body">{children}</div>
+      </div>
+    </div>
+  );
+}
+function Field({ label, children }) { return <label className="qm-field"><span>{label}</span>{children}</label>; }
+
+/* Mini bar chart */
+function BarChart({ data, height = 130, accent = "#E8B84B" }) {
+  const max = Math.max(...data.map((d) => d.v), 1);
+  return (
+    <div className="qm-bars" style={{ height }}>
+      {data.map((d, i) => (
+        <div className="qm-bar-col" key={i}>
+          <div className="qm-bar" style={{ height: `${(d.v / max) * 100}%`, background: `linear-gradient(180deg, ${accent}, ${accent}55)` }} title={d.v} />
+          <span>{d.l}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+/* Donut */
+function Donut({ segments, size = 140 }) {
+  const total = segments.reduce((a, s) => a + s.v, 0) || 1;
+  let acc = 0;
+  const grad = segments.map((s) => { const start = (acc / total) * 360; acc += s.v; const end = (acc / total) * 360; return `${s.c} ${start}deg ${end}deg`; }).join(",");
+  return (
+    <div className="qm-donut-wrap">
+      <div className="qm-donut" style={{ width: size, height: size, background: `conic-gradient(${grad})` }}>
+        <div className="qm-donut-hole"><span>{g(total)}</span><small>g</small></div>
+      </div>
+      <div className="qm-donut-legend">
+        {segments.map((s, i) => (<div key={i}><i style={{ background: s.c }} />{s.label} · {g(s.v)}g</div>))}
+      </div>
+    </div>
+  );
+}
+
+/* ============================ Login ============================ */
+const ROLES = [
+  { key: "admin", icon: ShieldCheck }, { key: "manager", icon: Building2 },
+  { key: "accountant", icon: Wallet }, { key: "sales", icon: ShoppingCart },
+];
+function Login({ onLogin }) {
+  const t = useT();
+  const [role, setRole] = useState("admin");
+  return (
+    <div className="qm-login">
+      <div className="qm-login-art"><div className="qm-login-glow" /><Gem className="qm-login-gem" size={120} /></div>
+      <div className="qm-login-panel">
+        <div className="qm-brand big"><Gem size={30} /><div><b>{t("appName")}</b><small>{t("appSub")}</small></div></div>
+        <p className="qm-login-hint">{t("demoHint")}</p>
+        <div className="qm-role-grid">
+          {ROLES.map((r) => (
+            <button key={r.key} className={`qm-role-card ${role === r.key ? "active" : ""}`} onClick={() => setRole(r.key)}>
+              <r.icon size={22} /><span>{t(`role_${r.key}`)}</span>{role === r.key && <Check className="qm-role-check" size={16} />}
+            </button>
+          ))}
+        </div>
+        <Field label={t("username")}><input className="qm-input" defaultValue="demo" /></Field>
+        <Field label={t("password")}><input className="qm-input" type="password" defaultValue="••••••••" /></Field>
+        <Btn icon={Lock} onClick={() => onLogin(role)} >{t("enterStore")}</Btn>
+        <div className="qm-login-sec"><ShieldCheck size={13} /> {t("encrypted")} · {t("rbac")}</div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================ Receipt ============================ */
+function Receipt({ sale, width = 80, customers, t, lang }) {
+  const cust = customers.find((c) => c.id === sale.customer);
+  return (
+    <div className={`qm-receipt w${width}`}>
+      <div className="qm-r-logo"><Gem size={26} /></div>
+      <div className="qm-r-store">{t("appName")}</div>
+      <div className="qm-r-sub">{t("appSub")}</div>
+      <div className="qm-r-line" />
+      <div className="qm-r-row"><span>{t("invoice")}</span><b>{sale.id}</b></div>
+      <div className="qm-r-row"><span>{t("date")}</span><span>{new Date(sale.ts).toLocaleString("en-GB")}</span></div>
+      <div className="qm-r-row"><span>{t("customer")}</span><span>{cust ? cust.name[lang] : "—"}</span></div>
+      <div className="qm-r-row"><span>{t("salesperson")}</span><span>{sale.sp}</span></div>
+      <div className="qm-r-line dash" />
+      {sale.lines.map((l, i) => (
+        <div key={i} className="qm-r-item">
+          <div className="qm-r-item-name">{l.name[lang]} <b>{l.karat}K</b></div>
+          <div className="qm-r-row sm"><span>{g(l.weight)}{t("grams")} × {money(l.pricePerGram, t)}</span><span>{money(l.lineTotal, t)}</span></div>
+        </div>
+      ))}
+      <div className="qm-r-line dash" />
+      {sale.disc > 0 && <div className="qm-r-row sm"><span>{t("discount")}</span><span>-{money(sale.disc, t)}</span></div>}
+      {sale.tax > 0 && <div className="qm-r-row sm"><span>{t("tax")}</span><span>{money(sale.tax, t)}</span></div>}
+      <div className="qm-r-total"><span>{t("total")}</span><b>{money(sale.total, t)}</b></div>
+      <div className="qm-r-line dash" />
+      <div className="qm-r-qr"><QrCode size={64} /></div>
+      <div className="qm-r-thanks">{t("thankYou")}</div>
+      <div className="qm-r-foot">قصر المجوهرات · بني سويف، شارع الرياضي · 082 2001100</div>
+    </div>
+  );
+}
+
+/* ============================ Pages ============================ */
+function Dashboard({ data, t, lang, branch, gold, setPage }) {
+  const inv = data.inventory.filter((i) => branch === "all" || i.branch === branch);
+  const goldStock = inv.reduce((a, i) => a + (i.stockWeight || 0), 0);
+  const invValue = inv.reduce((a, i) => a + ((gold[i.karat] || 0) + (i.makingPerGram || 0)) * (i.stockWeight || 0), 0);
+  const todaySales = data.sales.filter((s) => Date.now() - s.ts < 864e5 && (branch === "all" || s.branch === branch));
+  const salesAmt = todaySales.reduce((a, s) => a + s.total, 0);
+  const todayPur = data.purchases.filter((p) => Date.now() - p.ts < 864e5 && (branch === "all" || p.branch === branch));
+  const purAmt = todayPur.reduce((a, p) => a + p.cost, 0);
+  const cash = BRANCHES.filter((b) => branch === "all" || b.id === branch).reduce((a, b) => a + b.cash, 0);
+  const profit = todaySales.reduce((a, s) => {
+    const cost = s.lines.reduce((c, l) => { const item = data.inventory.find((x) => x.sku === l.sku); return c + (item ? (item.costPerGram || 0) * l.weight : l.lineTotal * 0.85); }, 0);
+    return a + (s.total - cost);
+  }, 0);
+  const gramsSold = todaySales.reduce((a, s) => a + s.lines.reduce((c, l) => c + l.weight, 0), 0);
+  const gramsBought = todayPur.reduce((a, p) => a + p.weight, 0);
+  const lowItems = inv.filter((i) => i.stockWeight > 0 && i.stockWeight <= 10);
+  const karatSeg = [21, 24, 18].map((k) => ({ v: inv.filter((i) => i.karat === k).reduce((a, i) => a + (i.stockWeight || 0), 0), c: karatColor(k), label: `${k}K` }));
+  const week = [4, 5, 6, 0, 1, 2, 3].map((_, i) => ({ l: ["S", "M", "T", "W", "T", "F", "S"][i], v: [38, 52, 41, 67, 73, 49, salesAmt / 1000].map(Math.round)[i] || 30 }));
+
+  return (
+    <div className="qm-page">
+      <div className="qm-page-head">
+        <div><h1>{t("dashboard")}</h1><p className="qm-muted">{t("welcome")} · {fmtDate(today)}</p></div>
+        <div className="qm-gold-ticker">
+          <Coins size={16} /><span>{t("goldPrice")}</span>
+          {[24, 21, 18].map((k) => (<b key={k} style={{ color: karatColor(k) }}>{k}K {gold[k] > 0 ? gold[k] : "—"}{t("perGram")}</b>))}
+        </div>
+      </div>
+
+      {(gold[24] === 0 && gold[21] === 0 && gold[18] === 0) && (
+        <div className="qm-alert-bar" onClick={() => setPage && setPage("goldprice")}>
+          <AlertTriangle size={16} /> {t("setPriceFirst")} <ChevronRight size={15} className="qm-alert-arrow" />
+        </div>
+      )}
+
+      <div className="qm-grid qm-grid-4">
+        <Stat icon={Coins} label={t("goldStock")} value={`${g(goldStock)} ${t("grams")}`} sub={money(invValue, t)} trend={6} />
+        <Stat icon={Wallet} label={t("cashBalance")} value={money(cash, t)} tone="green" trend={3} />
+        <Stat icon={TrendingUp} label={t("dailySales")} value={money(salesAmt, t)} sub={`${todaySales.length} ${t("invoice")}`} tone="green" trend={12} />
+        <Stat icon={Truck} label={t("dailyPurch")} value={money(purAmt, t)} tone="blue" trend={-4} />
+      </div>
+      <div className="qm-grid qm-grid-4">
+        <Stat icon={Receipt} label={t("invoicesToday")} value={todaySales.length} tone="gold" />
+        <Stat icon={profit >= 0 ? TrendingUp : TrendingDown} label={t("dailyPL")} value={money(profit, t)} tone={profit >= 0 ? "green" : "red"} trend={profit >= 0 ? 9 : -9} />
+        <Stat icon={ShieldCheck} label={t("treasury")} value={money(cash + invValue, t)} tone="gold" />
+        <Stat icon={AlertTriangle} label={t("lowAlerts")} value={lowItems.length} tone={lowItems.length ? "red" : "green"} sub={`${inv.length} ${t("items")}`} />
+      </div>
+
+      <div className="qm-grid qm-grid-3-main">
+        <Card>
+          <div className="qm-card-head"><h3><Activity size={16} /> {t("salesByDay")}</h3></div>
+          <BarChart data={week} />
+        </Card>
+        <Card>
+          <div className="qm-card-head"><h3><Boxes size={16} /> {t("byKarat")}</h3></div>
+          <Donut segments={karatSeg} />
+        </Card>
+      </div>
+
+      <div className="qm-grid qm-grid-2">
+        <Card>
+          <div className="qm-card-head"><h3><Scale size={16} /> {t("goldMove")}</h3></div>
+          <div className="qm-move">
+            <div className="qm-move-row in"><span><ArrowDownRight size={15} /> {t("in")}</span><b>+{g(gramsBought)} {t("grams")}</b></div>
+            <div className="qm-move-row out"><span><ArrowUpRight size={15} /> {t("out")}</span><b>-{g(gramsSold)} {t("grams")}</b></div>
+            <div className="qm-move-row net"><span>{t("net")}</span><b style={{ color: gramsBought - gramsSold >= 0 ? "#6FCF97" : "#EB5757" }}>{g(gramsBought - gramsSold)} {t("grams")}</b></div>
+          </div>
+          <div className="qm-mini-cards">
+            <div><small>{t("gramsSoldToday")}</small><b>{g(gramsSold)}{t("grams")}</b></div>
+            <div><small>{t("gramsBoughtToday")}</small><b>{g(gramsBought)}{t("grams")}</b></div>
+          </div>
+        </Card>
+        <Card>
+          <div className="qm-card-head"><h3><ScrollText size={16} /> {t("recentTx")}</h3></div>
+          <div className="qm-tx-list">
+            {[...data.sales.map((s) => ({ ...s, type: "sale" })), ...data.purchases.map((p) => ({ ...p, type: "pur" }))]
+              .sort((a, b) => b.ts - a.ts).slice(0, 6).map((tx) => (
+                <div className="qm-tx" key={tx.id}>
+                  <span className={`qm-tx-ico ${tx.type}`}>{tx.type === "sale" ? <ArrowUpRight size={15} /> : <ArrowDownRight size={15} />}</span>
+                  <div className="qm-tx-mid"><b>{tx.id}</b><small>{tx.type === "sale" ? (data.customers.find((c) => c.id === tx.customer)?.name[lang] || "—") : tx.supplier}</small></div>
+                  <div className="qm-tx-amt" style={{ color: tx.type === "sale" ? "#6FCF97" : "#56CCF2" }}>{tx.type === "sale" ? "+" : "-"}{money(tx.type === "sale" ? tx.total : tx.cost, t)}</div>
+                </div>
+              ))}
+          </div>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+function Inventory({ data, setData, t, lang, branch, can, gold }) {
+  const [open, setOpen] = useState(false);
+  const [q, setQ] = useState("");
+  const [edit, setEdit] = useState(null);
+  const [label, setLabel] = useState(null);
+  const inv = data.inventory.filter((i) => (branch === "all" || i.branch === branch) &&
+    (i.name[lang] + i.sku + i.supplier + (i.barcode || "")).toLowerCase().includes(q.toLowerCase()));
+  const unitPrice = (i) => ((gold[i.karat] || 0) + (i.makingPerGram || 0)); // سعر الجرام شامل المصنعية
+  const totalVal = inv.reduce((a, i) => a + unitPrice(i) * (i.stockWeight || 0), 0);
+  const genBarcode = (k) => `2${k}${Date.now().toString().slice(-9)}`; // باركود فريد يبدأ بالعيار
+  const blank = { sku: "", barcode: "", name_en: "", name_ar: "", karat: 21, stockWeight: 0, supplier: "", costPerGram: 0, makingPerGram: 0, branch: branch === "all" ? "b1" : branch };
+  const [form, setForm] = useState(blank);
+  const gramPrice = gold[+form.karat] || 0;
+  const pricePerGram = gramPrice + (+form.makingPerGram || 0);
+  const submit = () => {
+    const barcode = form.barcode || genBarcode(form.karat);
+    const item = { id: edit || "i" + Date.now(), sku: form.sku || barcode, barcode, name: { en: form.name_en, ar: form.name_ar || form.name_en }, karat: +form.karat, stockWeight: +form.stockWeight, supplier: form.supplier, costPerGram: +form.costPerGram, makingPerGram: +form.makingPerGram, branch: form.branch };
+    setData((d) => ({ ...d, inventory: edit ? d.inventory.map((x) => x.id === edit ? item : x) : [item, ...d.inventory] }));
+    setOpen(false); setEdit(null); setForm(blank);
+  };
+  const startEdit = (i) => { setEdit(i.id); setForm({ sku: i.sku, barcode: i.barcode || "", name_en: i.name.en, name_ar: i.name.ar, karat: i.karat, stockWeight: i.stockWeight, supplier: i.supplier, costPerGram: i.costPerGram || 0, makingPerGram: i.makingPerGram || 0, branch: i.branch }); setOpen(true); };
+
+  return (
+    <div className="qm-page">
+      <div className="qm-page-head">
+        <div><h1>{t("inventory")}</h1><p className="qm-muted">{inv.length} {t("items")} · {t("totalValue")}: <b className="qm-gold-text">{money(totalVal, t)}</b></p></div>
+        {can("write") && <Btn icon={Plus} onClick={() => { setEdit(null); setForm(blank); setOpen(true); }}>{t("addItem")}</Btn>}
+      </div>
+      <Card className="qm-tablecard">
+        <div className="qm-table-toolbar">
+          <div className="qm-search sm"><Search size={15} /><input placeholder={t("search")} value={q} onChange={(e) => setQ(e.target.value)} /></div>
+        </div>
+        <div className="qm-table-wrap">
+          <table className="qm-table">
+            <thead><tr><th>{t("barcode")}</th><th>{t("name")}</th><th>{t("karat")}</th><th>{t("stockWeight")}</th><th>{t("supplier")}</th><th>{t("costPerGram")}</th><th>{t("pricePerGram")}</th><th>{t("status")}</th>{can("write") && <th></th>}</tr></thead>
+            <tbody>
+              {inv.map((i) => (
+                <tr key={i.id}>
+                  <td><div className="qm-cell-barcode" onClick={() => setLabel(i)} title={t("printLabel")}><Barcode value={i.barcode || i.sku} height={26} /></div></td>
+                  <td><b>{i.name[lang]}</b><div className="qm-mono sm">{i.sku}</div></td>
+                  <td><span className="qm-karat" style={{ color: karatColor(i.karat), borderColor: karatColor(i.karat) }}>{i.karat}K</span></td>
+                  <td><b>{g(i.stockWeight)}{t("grams")}</b></td>
+                  <td className="qm-muted">{i.supplier}</td>
+                  <td>{money(i.costPerGram || 0, t)}</td>
+                  <td><b className="qm-gold-text">{money(unitPrice(i), t)}</b></td>
+                  <td>{i.stockWeight <= 0 ? <Badge tone="red">{t("out")}</Badge> : i.stockWeight <= 10 ? <Badge tone="amber">{t("low")}</Badge> : <Badge tone="green">{t("inStock")}</Badge>}</td>
+                  {can("write") && <td><div className="qm-row-actions"><button className="qm-icon-btn sm" onClick={() => setLabel(i)} title={t("printLabel")}><Printer size={15} /></button><button className="qm-icon-btn sm" onClick={() => startEdit(i)}><Edit3 size={15} /></button></div></td>}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+      <Modal open={open} onClose={() => setOpen(false)} title={edit ? t("save") : t("addItem")} wide>
+        {gramPrice === 0 && <div className="qm-alert-bar" style={{ marginBottom: 14, cursor: "default" }}><AlertTriangle size={16} /> {t("setPriceFirst")}</div>}
+        <div className="qm-form-grid">
+          <Field label={t("sku")}><input className="qm-input" value={form.sku} onChange={(e) => setForm({ ...form, sku: e.target.value })} placeholder="QM-…" /></Field>
+          <Field label={`${t("barcode")} (${t("auto")})`}><input className="qm-input" value={form.barcode} onChange={(e) => setForm({ ...form, barcode: e.target.value })} placeholder={t("autoGen")} /></Field>
+          <Field label={`${t("name")} (ع)`}><input className="qm-input" dir="rtl" value={form.name_ar} onChange={(e) => setForm({ ...form, name_ar: e.target.value })} /></Field>
+          <Field label={`${t("name")} (EN)`}><input className="qm-input" value={form.name_en} onChange={(e) => setForm({ ...form, name_en: e.target.value })} /></Field>
+          <Field label={t("karat")}><select className="qm-input" value={form.karat} onChange={(e) => setForm({ ...form, karat: e.target.value })}><option value={18}>18K</option><option value={21}>21K</option><option value={24}>24K</option></select></Field>
+          <Field label={`${t("stockWeight")} (${t("grams")})`}><input className="qm-input" type="number" value={form.stockWeight} onChange={(e) => setForm({ ...form, stockWeight: e.target.value })} placeholder="500" /></Field>
+          <Field label={`${t("makingPerGram")} (${t("currency")})`}><input className="qm-input" type="number" value={form.makingPerGram} onChange={(e) => setForm({ ...form, makingPerGram: e.target.value })} /></Field>
+          <Field label={t("supplier")}><input className="qm-input" value={form.supplier} onChange={(e) => setForm({ ...form, supplier: e.target.value })} /></Field>
+          <Field label={`${t("costPerGram")} (${t("currency")})`}><input className="qm-input" type="number" value={form.costPerGram} onChange={(e) => setForm({ ...form, costPerGram: e.target.value })} /></Field>
+          {BRANCHES.length > 1 && <Field label={t("branch")}><select className="qm-input" value={form.branch} onChange={(e) => setForm({ ...form, branch: e.target.value })}>{BRANCHES.map((b) => <option key={b.id} value={b.id}>{b.name[lang]}</option>)}</select></Field>}
+        </div>
+        <div className="qm-calc">
+          <div className="qm-calc-row"><span>{t("gramPrice")} ({form.karat}K)</span><b>{gramPrice > 0 ? money(gramPrice, t) : t("notSet")}</b></div>
+          <div className="qm-calc-row"><span>{t("makingPerGram")}</span><b>+{money(+form.makingPerGram || 0, t)}</b></div>
+          <div className="qm-calc-row grand"><span>{t("pricePerGram")}</span><b className="qm-gold-text">{money(pricePerGram, t)}</b></div>
+          <div className="qm-calc-row"><span>{t("totalValue")} ({g(+form.stockWeight || 0)}{t("grams")})</span><b>{money(pricePerGram * (+form.stockWeight || 0), t)}</b></div>
+        </div>
+        <div className="qm-modal-foot"><Btn variant="ghost" onClick={() => setOpen(false)}>{t("cancel")}</Btn><Btn icon={Check} onClick={submit} disabled={gramPrice === 0 || !form.stockWeight}>{t("save")}</Btn></div>
+      </Modal>
+      <Modal open={!!label} onClose={() => setLabel(null)} title={t("printLabel")}>
+        {label && (<>
+          <div className="qm-label-stage">
+            <div className="qm-gold-label" id="qm-print-label">
+              <div className="qm-gold-label-top"><b>{t("appName")}</b><span style={{ color: karatColor(label.karat) }}>{label.karat}K</span></div>
+              <div className="qm-gold-label-name">{label.name[lang]}</div>
+              <Barcode value={label.barcode || label.sku} height={46} />
+              <div className="qm-gold-label-row"><span>{g(label.stockWeight)}{t("grams")}</span><b>{money(unitPrice(label), t)}{t("perGram")}</b></div>
+            </div>
+          </div>
+          <div className="qm-modal-foot"><Btn variant="ghost" onClick={() => setLabel(null)}>{t("close")}</Btn><Btn icon={Printer} onClick={() => window.print()}>{t("print")}</Btn></div>
+        </>)}
+      </Modal>
+    </div>
+  );
+}
+
+function Sales({ data, setData, t, lang, branch, can, openReceipt, gold }) {
+  const [open, setOpen] = useState(false);
+  const sales = data.sales.filter((s) => branch === "all" || s.branch === branch).sort((a, b) => b.ts - a.ts);
+  const [cust, setCust] = useState("");
+  const [sp, setSp] = useState("");
+  const [lines, setLines] = useState([]);
+  const [disc, setDisc] = useState(0);
+  const [taxOn, setTaxOn] = useState(false);
+  const [pick, setPick] = useState("");
+  const [scan, setScan] = useState("");
+  const [scanMsg, setScanMsg] = useState(null);
+  const avail = data.inventory.filter((i) => i.stockWeight > 0 && (branch === "all" || i.branch === branch));
+  const unitPrice = (it) => (gold[it.karat] || 0) + (it.makingPerGram || 0); // سعر الجرام شامل المصنعية بسعر النهارده
+  const addItem = (it) => {
+    if (lines.some((l) => l.id === it.id)) {
+      setScanMsg({ ok: true, txt: `${it.name[lang]} — ${t("alreadyAdded")}` });
+      return;
+    }
+    setLines((ls) => [...ls, { id: it.id, sku: it.sku, name: it.name, karat: it.karat, stock: it.stockWeight, soldWeight: 0, pricePerGram: unitPrice(it) }]);
+    setScanMsg({ ok: true, txt: `✓ ${it.name[lang]} · ${it.karat}K · ${money(unitPrice(it), t)}${t("perGram")}` });
+  };
+  const addLine = () => {
+    const it = data.inventory.find((i) => i.id === pick); if (!it) return;
+    addItem(it); setPick("");
+  };
+  const addByBarcode = (code) => {
+    const c = String(code).trim().toLowerCase(); if (!c) return;
+    const it = avail.find((i) => String(i.barcode || "").toLowerCase() === c || String(i.sku || "").toLowerCase() === c);
+    if (it) addItem(it);
+    else setScanMsg({ ok: false, txt: `✕ ${t("notFound")}: ${code}` });
+    setScan("");
+  };
+  const setW = (idx, v) => {
+    setLines(lines.map((x, i) => {
+      if (i !== idx) return x;
+      let w = +v || 0; if (w < 0) w = 0; if (w > x.stock) w = x.stock; // ما يبيعش أكتر من المتاح
+      return { ...x, soldWeight: w };
+    }));
+  };
+  const sub = lines.reduce((a, l) => a + l.pricePerGram * l.soldWeight, 0);
+  const tax = taxOn ? Math.round((sub - disc) * 0.14) : 0;
+  const total = sub - disc + tax;
+  const totalGrams = lines.reduce((a, l) => a + l.soldWeight, 0);
+  const submit = () => {
+    const id = "INV-" + String(data.sales.length + 1).padStart(4, "0");
+    const saleLines = lines.filter((l) => l.soldWeight > 0).map((l) => ({ sku: l.sku, name: l.name, karat: l.karat, weight: l.soldWeight, pricePerGram: l.pricePerGram, lineTotal: l.pricePerGram * l.soldWeight }));
+    const sale = { id, customer: cust, sp, lines: saleLines, tax, disc: +disc, total, ts: Date.now(), branch: branch === "all" ? "b1" : branch };
+    setData((d) => ({
+      ...d, sales: [sale, ...d.sales],
+      inventory: d.inventory.map((i) => { const l = lines.find((x) => x.id === i.id); return l ? { ...i, stockWeight: Math.max(0, i.stockWeight - l.soldWeight) } : i; }),
+      activity: [{ id: Date.now(), user: sp || t("role_admin"), action: { en: `Issued invoice ${id}`, ar: `أصدر فاتورة ${id}` }, ts: Date.now() }, ...d.activity],
+    }));
+    setOpen(false); setLines([]); setDisc(0); setCust(""); setSp("");
+    openReceipt(sale);
+  };
+  return (
+    <div className="qm-page">
+      <div className="qm-page-head"><div><h1>{t("sales")}</h1><p className="qm-muted">{sales.length} {t("invoice")}</p></div>{can("write") && <Btn icon={Plus} onClick={() => setOpen(true)}>{t("newSale")}</Btn>}</div>
+      <Card className="qm-tablecard">
+        <div className="qm-table-wrap">
+          <table className="qm-table">
+            <thead><tr><th>{t("invoice")}</th><th>{t("customer")}</th><th>{t("salesperson")}</th><th>{t("date")}</th><th>{t("total")}</th><th></th></tr></thead>
+            <tbody>
+              {sales.map((s) => (
+                <tr key={s.id}>
+                  <td className="qm-mono">{s.id}</td>
+                  <td><b>{data.customers.find((c) => c.id === s.customer)?.name[lang] || "—"}</b></td>
+                  <td>{s.sp}</td>
+                  <td className="qm-muted">{new Date(s.ts).toLocaleString("en-GB")}</td>
+                  <td><b className="qm-gold-text">{money(s.total, t)}</b></td>
+                  <td><button className="qm-icon-btn sm" onClick={() => openReceipt(s)} title={t("print")}><Printer size={15} /></button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+      <Modal open={open} onClose={() => setOpen(false)} title={t("newSale")} wide>
+        <div className="qm-form-grid">
+          <Field label={t("customer")}><select className="qm-input" value={cust} onChange={(e) => setCust(e.target.value)}><option value="">{t("select")}</option>{data.customers.map((c) => <option key={c.id} value={c.id}>{c.name[lang]}</option>)}</select></Field>
+          <Field label={t("salesperson")}><input className="qm-input" value={sp} onChange={(e) => setSp(e.target.value)} placeholder={t("salesperson")} /></Field>
+        </div>
+        <div className="qm-scan-box">
+          <div className="qm-scan-field">
+            <span className="qm-scan-ico"><ScanLine size={20} /></span>
+            <input className="qm-scan-input" autoFocus={typeof window !== "undefined" && window.innerWidth > 820} value={scan} onChange={(e) => setScan(e.target.value)}
+              inputMode="numeric" enterKeyHint="done"
+              onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addByBarcode(scan); } }}
+              placeholder={t("scanHint")} />
+            <Btn icon={Plus} onClick={() => addByBarcode(scan)} disabled={!scan}>{t("add")}</Btn>
+          </div>
+          {scanMsg && <div className={`qm-scan-msg ${scanMsg.ok ? "ok" : "err"}`}>{scanMsg.txt}</div>}
+        </div>
+        <div className="qm-sale-add">
+          <select className="qm-input" value={pick} onChange={(e) => setPick(e.target.value)}><option value="">{t("orPickManual")}</option>{avail.map((i) => <option key={i.id} value={i.id}>{i.sku} · {i.name[lang]} · {i.karat}K · {t("available")} {g(i.stockWeight)}{t("grams")}</option>)}</select>
+          <Btn icon={Plus} variant="ghost" onClick={addLine} disabled={!pick}>{t("addProduct")}</Btn>
+        </div>
+        {lines.length === 0 ? <div className="qm-empty">{t("noLines")}</div> : (
+          <table className="qm-table compact">
+            <thead><tr><th>{t("product")}</th><th>{t("karat")}</th><th>{t("available")}</th><th>{t("pricePerGram")}</th><th>{t("soldWeight")}</th><th>{t("lineTotal")}</th><th></th></tr></thead>
+            <tbody>
+              {lines.map((l, idx) => (
+                <tr key={idx}>
+                  <td>{l.name[lang]}</td>
+                  <td style={{ color: karatColor(l.karat) }}>{l.karat}K</td>
+                  <td className="qm-muted">{g(l.stock)}{t("grams")}</td>
+                  <td>{money(l.pricePerGram, t)}</td>
+                  <td><input className="qm-input mini wide" type="number" min="0" max={l.stock} step="0.1" value={l.soldWeight} onChange={(e) => setW(idx, e.target.value)} placeholder="0" /></td>
+                  <td><b className="qm-gold-text">{money(l.pricePerGram * l.soldWeight, t)}</b></td>
+                  <td><button className="qm-icon-btn sm" onClick={() => setLines(lines.filter((_, i) => i !== idx))}><Trash2 size={14} /></button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        <div className="qm-form-grid">
+          <Field label={`${t("discount")} (${t("currency")})`}><input className="qm-input" type="number" value={disc} onChange={(e) => setDisc(e.target.value)} /></Field>
+          <Field label={t("tax")}><label className="qm-switch"><input type="checkbox" checked={taxOn} onChange={(e) => setTaxOn(e.target.checked)} /><span>14% {t("tax")}</span></label></Field>
+        </div>
+        <div className="qm-totals">
+          <div><span>{t("subtotal")} ({g(totalGrams)}{t("grams")})</span><b>{money(sub, t)}</b></div>
+          {disc > 0 && <div><span>{t("discount")}</span><b>-{money(disc, t)}</b></div>}
+          {tax > 0 && <div><span>{t("tax")}</span><b>{money(tax, t)}</b></div>}
+          <div className="grand"><span>{t("total")}</span><b className="qm-gold-text">{money(total, t)}</b></div>
+        </div>
+        <div className="qm-modal-foot"><Btn variant="ghost" onClick={() => setOpen(false)}>{t("cancel")}</Btn><Btn icon={Receipt} onClick={submit} disabled={totalGrams <= 0}>{t("confirm")} & {t("print")}</Btn></div>
+      </Modal>
+    </div>
+  );
+}
+
+function Purchases({ data, setData, t, lang, branch, can }) {
+  const [open, setOpen] = useState(false);
+  const pur = data.purchases.filter((p) => branch === "all" || p.branch === branch).sort((a, b) => b.ts - a.ts);
+  const [form, setForm] = useState({ supplier: "", karat: 21, weight: 0, cost: 0 });
+  const submit = () => {
+    const id = "PUR-" + String(data.purchases.length + 1).padStart(4, "0");
+    const p = { id, supplier: form.supplier, karat: +form.karat, weight: +form.weight, cost: +form.cost, ts: Date.now(), branch: branch === "all" ? "b1" : branch };
+    setData((d) => ({ ...d, purchases: [p, ...d.purchases], activity: [{ id: Date.now(), user: t("role_admin"), action: { en: `Registered purchase ${id}`, ar: `سجّل شرا ${id}` }, ts: Date.now() }, ...d.activity] }));
+    setOpen(false); setForm({ supplier: "", karat: 21, weight: 0, cost: 0 });
+  };
+  return (
+    <div className="qm-page">
+      <div className="qm-page-head"><div><h1>{t("purchases")}</h1><p className="qm-muted">{t("purchaseHist")}</p></div>{can("write") && <Btn icon={Plus} onClick={() => setOpen(true)}>{t("newPurchase")}</Btn>}</div>
+      <Card className="qm-tablecard">
+        <div className="qm-table-wrap">
+          <table className="qm-table">
+            <thead><tr><th>#</th><th>{t("supplier")}</th><th>{t("karat")}</th><th>{t("weight")}</th><th>{t("buyPrice")}</th><th>{t("date")}</th></tr></thead>
+            <tbody>{pur.map((p) => (<tr key={p.id}><td className="qm-mono">{p.id}</td><td><b>{p.supplier}</b></td><td style={{ color: karatColor(p.karat) }}>{p.karat}K</td><td>{g(p.weight)}{t("grams")}</td><td>{money(p.cost, t)}</td><td className="qm-muted">{new Date(p.ts).toLocaleString("en-GB")}</td></tr>))}</tbody>
+          </table>
+        </div>
+      </Card>
+      <Modal open={open} onClose={() => setOpen(false)} title={t("newPurchase")}>
+        <div className="qm-form-grid">
+          <Field label={t("supplier")}><input className="qm-input" list="qm-suppliers" value={form.supplier} onChange={(e) => setForm({ ...form, supplier: e.target.value })} placeholder={t("supplier")} /><datalist id="qm-suppliers">{data.suppliers.map((s) => <option key={s.id} value={s.name} />)}</datalist></Field>
+          <Field label={t("karat")}><select className="qm-input" value={form.karat} onChange={(e) => setForm({ ...form, karat: e.target.value })}><option value={18}>18K</option><option value={21}>21K</option><option value={24}>24K</option></select></Field>
+          <Field label={`${t("weight")} (${t("grams")})`}><input className="qm-input" type="number" value={form.weight} onChange={(e) => setForm({ ...form, weight: e.target.value })} /></Field>
+          <Field label={t("buyPrice")}><input className="qm-input" type="number" value={form.cost} onChange={(e) => setForm({ ...form, cost: e.target.value })} /></Field>
+        </div>
+        <div className="qm-modal-foot"><Btn variant="ghost" onClick={() => setOpen(false)}>{t("cancel")}</Btn><Btn icon={Check} onClick={submit}>{t("save")}</Btn></div>
+      </Modal>
+    </div>
+  );
+}
+
+function Reconciliation({ data, t, lang, branch, gold }) {
+  const todaySales = data.sales.filter((s) => Date.now() - s.ts < 864e5 && (branch === "all" || s.branch === branch));
+  const todayPur = data.purchases.filter((p) => Date.now() - p.ts < 864e5 && (branch === "all" || p.branch === branch));
+  const gramsSold = todaySales.reduce((a, s) => a + s.lines.reduce((c, l) => c + l.weight, 0), 0);
+  const gramsBought = todayPur.reduce((a, p) => a + p.weight, 0);
+  const cashIn = todaySales.reduce((a, s) => a + s.total, 0);
+  const cashOut = todayPur.reduce((a, p) => a + p.cost, 0);
+  const [opening, setOpening] = useState(0);
+  const expected = opening + cashIn - cashOut;
+  const [counted, setCounted] = useState(expected);
+  const cash = BRANCHES.filter((b) => branch === "all" || b.id === branch).reduce((a, b) => a + b.cash, 0);
+  const goldBal = data.inventory.filter((i) => branch === "all" || i.branch === branch).reduce((a, i) => a + (i.stockWeight || 0), 0);
+  const profit = cashIn - todaySales.reduce((a, s) => a + s.lines.reduce((c, l) => { const it = data.inventory.find((x) => x.sku === l.sku); return c + (it ? (it.costPerGram || 0) * l.weight : l.lineTotal * 0.85); }, 0), 0);
+  const printClose = () => window.print();
+  return (
+    <div className="qm-page" id="qm-close">
+      <div className="qm-page-head"><div><h1>{t("reconciliation")}</h1><p className="qm-muted">{fmtDate(today)}</p></div>
+        <div className="qm-row-btns"><Btn icon={Printer} variant="ghost" onClick={printClose}>{t("print")}</Btn><Btn icon={ClipboardCheck}>{t("runClose")}</Btn></div></div>
+      <div className="qm-grid qm-grid-4">
+        <Stat icon={ArrowUpRight} label={t("gramsSoldToday")} value={`${g(gramsSold)} ${t("grams")}`} tone="red" />
+        <Stat icon={ArrowDownRight} label={t("gramsBoughtToday")} value={`${g(gramsBought)} ${t("grams")}`} tone="green" />
+        <Stat icon={TrendingUp} label={t("cashIn")} value={money(cashIn, t)} tone="green" />
+        <Stat icon={TrendingDown} label={t("cashOut")} value={money(cashOut, t)} tone="blue" />
+      </div>
+      <div className="qm-grid qm-grid-2">
+        <Card>
+          <div className="qm-card-head"><h3><Wallet size={16} /> {t("cashFlow")}</h3></div>
+          <div className="qm-recon-rows">
+            <div><span>{t("openingCash")}</span><input className="qm-input mini wide" type="number" value={opening} onChange={(e) => setOpening(+e.target.value)} /></div>
+            <div><span>{t("cashIn")}</span><b style={{ color: "#6FCF97" }}>+{money(cashIn, t)}</b></div>
+            <div><span>{t("cashOut")}</span><b style={{ color: "#EB5757" }}>-{money(cashOut, t)}</b></div>
+            <div className="hl"><span>{t("expectedCash")}</span><b>{money(expected, t)}</b></div>
+            <div><span>{t("countedCash")}</span><input className="qm-input mini wide" type="number" value={counted} onChange={(e) => setCounted(+e.target.value)} /></div>
+            <div className="hl"><span>{t("variance")}</span><b style={{ color: counted - expected === 0 ? "#6FCF97" : "#E8B84B" }}>{money(counted - expected, t)}</b></div>
+          </div>
+          {counted - expected === 0 && <div className="qm-reconciled"><Check size={15} /> {t("reconciled")}</div>}
+        </Card>
+        <Card>
+          <div className="qm-card-head"><h3><ClipboardCheck size={16} /> {t("closingSummary")}</h3></div>
+          <div className="qm-recon-rows">
+            <div><span>{t("cashBalance")}</span><b>{money(cash, t)}</b></div>
+            <div><span>{t("goldStock")}</span><b className="qm-gold-text">{g(goldBal)} {t("grams")}</b></div>
+            <div><span>{t("movement")} ({t("net")})</span><b>{g(gramsBought - gramsSold)} {t("grams")}</b></div>
+            <div className="hl"><span>{t("netPL")}</span><b style={{ color: profit >= 0 ? "#6FCF97" : "#EB5757" }}>{money(profit, t)}</b></div>
+            <div><span>{t("invoicesToday")}</span><b>{todaySales.length}</b></div>
+            <div><span>{t("treasury")}</span><b>{money(cash + goldBal * gold[21], t)}</b></div>
+          </div>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+function Reports({ data, t, lang, branch, gold }) {
+  const [period, setPeriod] = useState("daily");
+  const sales = data.sales.filter((s) => branch === "all" || s.branch === branch);
+  const rev = sales.reduce((a, s) => a + s.total, 0);
+  const cost = sales.reduce((a, s) => a + s.lines.reduce((c, l) => { const it = data.inventory.find((x) => x.sku === l.sku); return c + (it ? (it.costPerGram || 0) * l.weight : l.lineTotal * 0.85); }, 0), 0);
+  const profit = rev - cost;
+  const invVal = data.inventory.filter((i) => branch === "all" || i.branch === branch).reduce((a, i) => a + ((gold[i.karat] || 0) + (i.makingPerGram || 0)) * (i.stockWeight || 0), 0);
+  const liveVal = (i) => ((gold[i.karat] || 0) + (i.makingPerGram || 0)) * (i.stockWeight || 0);
+  const top = [...data.inventory].sort((a, b) => liveVal(b) - liveVal(a)).slice(0, 5);
+  const months = ["J", "F", "M", "A", "M", "J"].map((l, i) => ({ l, v: [120, 145, 132, 168, 190, 175][i] }));
+  return (
+    <div className="qm-page">
+      <div className="qm-page-head"><div><h1>{t("reports")}</h1><p className="qm-muted">{t("overview")}</p></div>
+        <div className="qm-row-btns">
+          <select className="qm-input sm" value={period} onChange={(e) => setPeriod(e.target.value)}>{["daily", "weekly", "monthly", "annual"].map((p) => <option key={p} value={p}>{t(p)}</option>)}</select>
+          <Btn icon={Download} variant="ghost">PDF</Btn><Btn icon={Download} variant="ghost">Excel</Btn><Btn icon={Download} variant="ghost">CSV</Btn>
+        </div></div>
+      <div className="qm-grid qm-grid-4">
+        <Stat icon={DollarSign} label={t("revenue")} value={money(rev, t)} tone="green" trend={14} />
+        <Stat icon={TrendingDown} label={t("cost")} value={money(cost, t)} tone="blue" />
+        <Stat icon={BadgePercent} label={t("margin")} value={`${rev ? Math.round((profit / rev) * 100) : 0}%`} tone="gold" />
+        <Stat icon={TrendingUp} label={t("profit")} value={money(profit, t)} tone={profit >= 0 ? "green" : "red"} trend={11} />
+      </div>
+      <div className="qm-grid qm-grid-2">
+        <Card><div className="qm-card-head"><h3><FileBarChart size={16} /> {t("salesPerf")}</h3></div><BarChart data={months} accent="#6FCF97" /></Card>
+        <Card>
+          <div className="qm-card-head"><h3><Package size={16} /> {t("topProducts")}</h3></div>
+          <div className="qm-rank">
+            {top.map((i, idx) => (<div key={i.id} className="qm-rank-row"><span className="qm-rank-n">{idx + 1}</span><div className="qm-rank-mid"><b>{i.name[lang]}</b><small>{i.sku} · {i.karat}K</small></div><b className="qm-gold-text">{money(liveVal(i), t)}</b></div>))}
+          </div>
+        </Card>
+      </div>
+      <div className="qm-grid qm-grid-3">
+        <Stat icon={Boxes} label={t("inventoryReport")} value={money(invVal, t)} sub={`${data.inventory.length} ${t("items")}`} />
+        <Stat icon={Wallet} label={t("treasuryReport")} value={money(BRANCHES.reduce((a, b) => a + b.cash, 0), t)} tone="green" />
+        <Stat icon={Receipt} label={t("sales")} value={sales.length} tone="gold" />
+      </div>
+    </div>
+  );
+}
+
+function People({ data, setData, t, lang, kind, can }) {
+  const list = kind === "customers" ? data.customers : data.suppliers;
+  const [open, setOpen] = useState(false);
+  const [form, setForm] = useState({ name: "", name_ar: "", phone: "" });
+  const submit = () => {
+    if (kind === "customers") setData((d) => ({ ...d, customers: [{ id: "c" + Date.now(), name: { en: form.name, ar: form.name_ar || form.name }, phone: form.phone, balance: 0, spent: 0 }, ...d.customers] }));
+    else setData((d) => ({ ...d, suppliers: [{ id: "s" + Date.now(), name: form.name, phone: form.phone, balance: 0, supplied: 0 }, ...d.suppliers] }));
+    setOpen(false); setForm({ name: "", name_ar: "", phone: "" });
+  };
+  return (
+    <div className="qm-page">
+      <div className="qm-page-head"><div><h1>{t(kind)}</h1><p className="qm-muted">{list.length} {t("account")}</p></div>
+        {can("write") && <Btn icon={Plus} onClick={() => setOpen(true)}>{kind === "customers" ? t("addCustomer") : t("addSupplier")}</Btn>}</div>
+      <Card className="qm-tablecard"><div className="qm-table-wrap">
+        <table className="qm-table">
+          <thead><tr><th>{t("name")}</th><th>{t("phone")}</th><th>{kind === "customers" ? t("balance") : t("balance")}</th><th>{kind === "customers" ? "Total spent" : "Supplied (g)"}</th></tr></thead>
+          <tbody>{list.map((p) => (<tr key={p.id}><td><b>{kind === "customers" ? p.name[lang] : p.name}</b></td><td className="qm-mono">{p.phone}</td><td><b style={{ color: p.balance < 0 ? "#EB5757" : p.balance > 0 ? "#E8B84B" : "#6FCF97" }}>{money(p.balance, t)}</b></td><td className="qm-muted">{kind === "customers" ? money(p.spent, t) : `${p.supplied}${t("grams")}`}</td></tr>))}</tbody>
+        </table>
+      </div></Card>
+      <Modal open={open} onClose={() => setOpen(false)} title={kind === "customers" ? t("addCustomer") : t("addSupplier")}>
+        <div className="qm-form-grid">
+          <Field label={`${t("name")} (EN)`}><input className="qm-input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
+          {kind === "customers" && <Field label={`${t("name")} (ع)`}><input className="qm-input" dir="rtl" value={form.name_ar} onChange={(e) => setForm({ ...form, name_ar: e.target.value })} /></Field>}
+          <Field label={t("phone")}><input className="qm-input" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></Field>
+        </div>
+        <div className="qm-modal-foot"><Btn variant="ghost" onClick={() => setOpen(false)}>{t("cancel")}</Btn><Btn icon={Check} onClick={submit}>{t("save")}</Btn></div>
+      </Modal>
+    </div>
+  );
+}
+
+function Branches({ data, t, lang }) {
+  return (
+    <div className="qm-page">
+      <div className="qm-page-head"><div><h1>{t("branches")}</h1><p className="qm-muted">{t("consolidated")}</p></div></div>
+      <div className="qm-grid qm-grid-3">
+        {BRANCHES.map((b) => {
+          const inv = data.inventory.filter((i) => i.branch === b.id);
+          const gold = inv.reduce((a, i) => a + (i.stockWeight || 0), 0);
+          return (
+            <Card key={b.id} className="qm-branch">
+              <div className="qm-branch-head"><Building2 size={20} /><h3>{b.name[lang]}</h3></div>
+              <div className="qm-branch-stats">
+                <div><small>{t("cashBalance")}</small><b>{money(b.cash, t)}</b></div>
+                <div><small>{t("goldStock")}</small><b className="qm-gold-text">{g(gold)} {t("grams")}</b></div>
+                <div><small>{t("items")}</small><b>{inv.length}</b></div>
+              </div>
+            </Card>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+const PERMS = ["read", "write", "delete", "reports", "reconcile", "users"];
+const ROLE_PERMS = {
+  admin: ["read", "write", "delete", "reports", "reconcile", "users"],
+  manager: ["read", "write", "reports", "reconcile"],
+  accountant: ["read", "reports", "reconcile"],
+  sales: ["read", "write"],
+};
+function UsersRoles({ t, role, lang }) {
+  const users = [
+    { name: t("role_admin"), role: "admin", branch: "all" },
+  ];
+  return (
+    <div className="qm-page">
+      <div className="qm-page-head"><div><h1>{t("users")}</h1><p className="qm-muted">{t("rbac")}</p></div></div>
+      <Card className="qm-tablecard"><div className="qm-table-wrap">
+        <table className="qm-table">
+          <thead><tr><th>{t("name")}</th><th>{t("permissions")}</th><th>{t("branch")}</th></tr></thead>
+          <tbody>{users.map((u) => (
+            <tr key={u.name}>
+              <td><div className="qm-user-cell"><span className="qm-avatar sm">{u.name[0]}</span><div><b>{u.name}</b><small>{t(`role_${u.role}`)}</small></div></div></td>
+              <td><div className="qm-perm-chips">{PERMS.map((p) => <span key={p} className={`qm-perm ${ROLE_PERMS[u.role].includes(p) ? "on" : ""}`}>{p}</span>)}</div></td>
+              <td className="qm-muted">{u.branch === "all" ? t("allBranches") : BRANCHES.find((b) => b.id === u.branch)?.name[lang]}</td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </div></Card>
+    </div>
+  );
+}
+
+function SettingsPage({ data, t, lang }) {
+  return (
+    <div className="qm-page">
+      <div className="qm-page-head"><div><h1>{t("settings")}</h1><p className="qm-muted">{t("auditTrail")}</p></div></div>
+      <div className="qm-grid qm-grid-3">
+        <Stat icon={ShieldCheck} label={t("encrypted")} value="AES-256" tone="green" />
+        <Stat icon={RotateCcw} label={t("backup")} value="2h ago" tone="gold" />
+        <Stat icon={Lock} label={t("rbac")} value="Active" tone="green" />
+      </div>
+      <Card>
+        <div className="qm-card-head"><h3><Activity size={16} /> {t("activityLog")}</h3></div>
+        <div className="qm-tx-list">
+          {data.activity.slice(0, 10).map((a) => (
+            <div className="qm-tx" key={a.id}>
+              <span className="qm-tx-ico pur"><ScrollText size={14} /></span>
+              <div className="qm-tx-mid"><b>{a.action[lang]}</b><small>{a.user} · {new Date(a.ts).toLocaleString("en-GB")}</small></div>
+            </div>
+          ))}
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+function GoldPrice({ gold, setGold, t, lang, can }) {
+  const [draft, setDraft] = useState(gold);
+  const [savedAt, setSavedAt] = useState(null);
+  const save = () => { setGold({ 24: +draft[24] || 0, 21: +draft[21] || 0, 18: +draft[18] || 0 }); setSavedAt(Date.now()); };
+  return (
+    <div className="qm-page">
+      <div className="qm-page-head"><div><h1>{t("goldPriceMgmt")}</h1><p className="qm-muted">{t("goldPriceDesc")}</p></div></div>
+      <div className="qm-grid qm-grid-3">
+        {[24, 21, 18].map((k) => (
+          <Card key={k} className="qm-gp-card">
+            <div className="qm-gp-head"><span className="qm-karat lg" style={{ color: karatColor(k), borderColor: karatColor(k) }}>{k}K</span><Coins size={20} style={{ color: karatColor(k) }} /></div>
+            <Field label={`${t("sellPrice")} ${t("perGram")} (${t("currency")})`}>
+              <input className="qm-input lg" type="number" value={draft[k]} onChange={(e) => setDraft({ ...draft, [k]: e.target.value })} placeholder="0" />
+            </Field>
+            <div className="qm-gp-now">{gold[k] > 0 ? `${money(gold[k], t)} / ${t("grams")}` : t("notSet")}</div>
+          </Card>
+        ))}
+      </div>
+      {can("write") && <div className="qm-row-btns"><Btn icon={Check} onClick={save}>{t("updatePrice")}</Btn></div>}
+      {savedAt && <div className="qm-reconciled"><Check size={15} /> {t("priceUpdated")} · {new Date(savedAt).toLocaleString("en-GB")}</div>}
+    </div>
+  );
+}
+
+/* ============================ Shell ============================ */
+const NAV = [
+  { key: "dashboard", icon: LayoutDashboard, perm: "read" },
+  { key: "goldprice", icon: Coins, perm: "read" },
+  { key: "inventory", icon: Package, perm: "read" },
+  { key: "sales", icon: ShoppingCart, perm: "read" },
+  { key: "purchases", icon: Truck, perm: "read" },
+  { key: "reconciliation", icon: ClipboardCheck, perm: "reconcile" },
+  { key: "reports", icon: FileBarChart, perm: "reports" },
+  { key: "customers", icon: Users, perm: "read" },
+  { key: "suppliers", icon: Building2, perm: "read" },
+  { key: "users", icon: ShieldCheck, perm: "users" },
+  { key: "settings", icon: Settings, perm: "read" },
+];
+
+function App() {
+  const [lang, setLang] = useState("ar");
+  const t = useMemo(() => (k) => I18N[lang][k] ?? k, [lang]);
+  const dir = I18N[lang].dir;
+  const [role, setRole] = useState(null);
+  const [page, setPage] = useState("dashboard");
+  const [branch, setBranch] = useState("all");
+  const [sidebar, setSidebar] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [receipt, setReceipt] = useState(null);
+  const [rWidth, setRWidth] = useState(80);
+  const [gold, setGold] = useState(DEFAULT_GOLD); // سعر جرام الدهب يدوي لكل عيار
+  const [data, setData] = useState({
+    inventory: seedInventory, sales: seedSales, purchases: seedPurchases,
+    customers: seedCustomers, suppliers: seedSuppliers, activity: seedActivity,
+  });
+  const can = (perm) => role && ROLE_PERMS[role].includes(perm);
+  useEffect(() => { document.documentElement.dir = dir; document.documentElement.lang = lang; }, [dir, lang]);
+
+  if (!role) return <LangCtx.Provider value={t}><div className="qm-root" dir={dir}><Login onLogin={(r) => { setRole(r); setPage("dashboard"); }} /><Styles /></div></LangCtx.Provider>;
+
+  const allowedNav = NAV.filter((n) => can(n.perm));
+  const lowItems = data.inventory.filter((i) => i.stockWeight > 0 && i.stockWeight <= 10);
+  const notifs = [
+    ...lowItems.map((i) => ({ id: i.id, t: { en: `Low stock: ${i.name.en}`, ar: `مخزون منخفض: ${i.name.ar}` }, tone: "amber" })),
+    { id: "x1", t: { en: "Gold price updated", ar: "تم تحديث سعر الذهب" }, tone: "gold" },
+    { id: "x2", t: { en: "Automatic backup completed", ar: "اكتملت النسخة الاحتياطية" }, tone: "green" },
+  ];
+
+  return (
+    <LangCtx.Provider value={t}>
+      <div className="qm-root" dir={dir}>
+        <div className={`qm-shell ${sidebar ? "sb-open" : ""}`}>
+          {/* Sidebar */}
+          <aside className="qm-sidebar">
+            <div className="qm-brand"><Gem size={24} /><div><b>{t("appName")}</b><small>{t("appSub")}</small></div></div>
+            <nav className="qm-nav">
+              {allowedNav.map((n) => (
+                <button key={n.key} className={`qm-nav-item ${page === n.key ? "active" : ""}`} onClick={() => { setPage(n.key); setSidebar(false); }}>
+                  <n.icon size={18} /><span>{t(n.key)}</span>{page === n.key && <ChevronRight className="qm-nav-arrow" size={15} />}
+                </button>
+              ))}
+            </nav>
+            <div className="qm-sidebar-foot">
+              <div className="qm-user-cell">
+                <span className="qm-avatar">{t(`role_${role}`)[0]}</span>
+                <div><b>{t(`role_${role}`)}</b><small>{branch === "all" ? t("allBranches") : BRANCHES.find((b) => b.id === branch)?.name[lang]}</small></div>
+              </div>
+              <button className="qm-logout" onClick={() => setRole(null)}><LogOut size={16} /> {t("logout")}</button>
+            </div>
+          </aside>
+          {sidebar && <div className="qm-sb-scrim" onClick={() => setSidebar(false)} />}
+
+          {/* Main */}
+          <div className="qm-main">
+            <header className="qm-topbar">
+              <button className="qm-icon-btn only-mobile" onClick={() => setSidebar(true)}><Menu size={20} /></button>
+              <div className="qm-search"><Search size={16} /><input placeholder={t("search")} /></div>
+              <div className="qm-top-actions">
+                {BRANCHES.length > 1 ? (
+                  <select className="qm-branch-sel" value={branch} onChange={(e) => setBranch(e.target.value)}>
+                    <option value="all">{t("allBranches")}</option>
+                    {BRANCHES.map((b) => <option key={b.id} value={b.id}>{b.name[lang]}</option>)}
+                  </select>
+                ) : (
+                  <span className="qm-branch-tag"><Building2 size={14} /> {BRANCHES[0].name[lang]}</span>
+                )}
+                <button className="qm-icon-btn" onClick={() => setLang(lang === "ar" ? "en" : "ar")} title="Language"><Globe size={18} /><span className="qm-lang-tag">{lang === "ar" ? "EN" : "ع"}</span></button>
+                <div className="qm-notif-wrap">
+                  <button className="qm-icon-btn" onClick={() => setNotifOpen(!notifOpen)}><Bell size={18} />{notifs.length > 0 && <span className="qm-dot">{notifs.length}</span>}</button>
+                  {notifOpen && (
+                    <div className="qm-notif-pop">
+                      <div className="qm-notif-head"><b>{t("notifications")}</b><button onClick={() => setNotifOpen(false)}>{t("close")}</button></div>
+                      {notifs.length ? notifs.map((n) => (<div key={n.id} className="qm-notif-item"><span className={`qm-dot-tone tone-${n.tone}`} />{n.t[lang]}</div>)) : <div className="qm-empty sm">{t("noNotif")}</div>}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </header>
+
+            <main className="qm-content">
+              {page === "dashboard" && <Dashboard data={data} t={t} lang={lang} branch={branch} gold={gold} setPage={setPage} />}
+              {page === "goldprice" && <GoldPrice gold={gold} setGold={setGold} t={t} lang={lang} can={can} />}
+              {page === "inventory" && <Inventory data={data} setData={setData} t={t} lang={lang} branch={branch} can={can} gold={gold} />}
+              {page === "sales" && <Sales data={data} setData={setData} t={t} lang={lang} branch={branch} can={can} openReceipt={setReceipt} gold={gold} />}
+              {page === "purchases" && <Purchases data={data} setData={setData} t={t} lang={lang} branch={branch} can={can} />}
+              {page === "reconciliation" && <Reconciliation data={data} t={t} lang={lang} branch={branch} gold={gold} />}
+              {page === "reports" && <Reports data={data} t={t} lang={lang} branch={branch} gold={gold} />}
+              {page === "customers" && <People data={data} setData={setData} t={t} lang={lang} kind="customers" can={can} />}
+              {page === "suppliers" && <People data={data} setData={setData} t={t} lang={lang} kind="suppliers" can={can} />}
+              {page === "users" && <UsersRoles t={t} role={role} lang={lang} />}
+              {page === "settings" && <SettingsPage data={data} t={t} lang={lang} />}
+            </main>
+          </div>
+        </div>
+
+        {/* Receipt modal */}
+        <Modal open={!!receipt} onClose={() => setReceipt(null)} title={t("thermal")}>
+          {receipt && (<>
+            <div className="qm-receipt-toolbar">
+              <div className="qm-seg"><button className={rWidth === 58 ? "on" : ""} onClick={() => setRWidth(58)}>58mm</button><button className={rWidth === 80 ? "on" : ""} onClick={() => setRWidth(80)}>80mm</button></div>
+              <Btn icon={Printer} variant="ghost" onClick={() => window.print()}>{t("print")}</Btn>
+            </div>
+            <div className="qm-receipt-stage"><Receipt sale={receipt} width={rWidth} customers={data.customers} t={t} lang={lang} /></div>
+          </>)}
+        </Modal>
+
+        <Styles />
+      </div>
+    </LangCtx.Provider>
+  );
+}
+
+/* ============================ Styles ============================ */
+function Styles() {
+  return (<style>{`
+:root{
+  --bg:#0B0B0F; --bg2:#121218; --panel:#16161E; --panel2:#1C1C26; --line:#26262F;
+  --gold:#E8B84B; --gold-2:#FFD56A; --gold-deep:#C9962E; --ink:#EDEAE2; --mut:#8A8A96;
+  --green:#6FCF97; --red:#EB5757; --blue:#56CCF2; --amber:#F2C94C;
+  --radius:16px; --shadow:0 18px 50px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+.qm-root{font-family:'Inter','Segoe UI',system-ui,-apple-system,'Tahoma',sans-serif;background:
+  radial-gradient(1200px 600px at 80% -10%, rgba(232,184,75,.08), transparent 60%),
+  radial-gradient(900px 500px at -10% 100%, rgba(86,204,242,.05), transparent 55%), var(--bg);
+  color:var(--ink); min-height:100vh;min-height:100dvh; -webkit-font-smoothing:antialiased;}
+.qm-root [dir],.qm-root{}
+h1,h3{margin:0;font-weight:700;letter-spacing:-.01em}
+.qm-muted{color:var(--mut);font-size:13px;margin:4px 0 0}
+.qm-gold-text{color:var(--gold)}
+.qm-mono{font-family:'JetBrains Mono','SFMono-Regular',monospace;font-size:12.5px;color:var(--mut)}
+
+/* Login */
+.qm-login{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:1.1fr .9fr}
+.qm-login-art{position:relative;background:linear-gradient(135deg,#0B0B0F,#16110A 60%,#1A1305);display:grid;place-items:center;overflow:hidden;border-inline-end:1px solid var(--line)}
+.qm-login-glow{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(232,184,75,.22),transparent 65%);filter:blur(20px);animation:pulse 6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.12);opacity:1}}
+.qm-login-gem{color:var(--gold);filter:drop-shadow(0 12px 40px rgba(232,184,75,.4));position:relative;animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+.qm-login-panel{padding:clamp(28px,5vw,72px);display:flex;flex-direction:column;justify-content:center;gap:14px;max-width:520px;margin:0 auto;width:100%}
+.qm-login-hint{color:var(--mut);font-size:13px;margin:-2px 0 6px}
+.qm-role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.qm-role-card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 14px;color:var(--ink);display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:.2s;font-size:13px;font-weight:600}
+.qm-role-card svg{color:var(--mut);transition:.2s}
+.qm-role-card:hover{border-color:var(--gold-deep);transform:translateY(-2px)}
+.qm-role-card.active{border-color:var(--gold);background:linear-gradient(180deg,rgba(232,184,75,.12),transparent)}
+.qm-role-card.active svg{color:var(--gold)}
+.qm-role-check{position:absolute;top:10px;inset-inline-end:10px;color:var(--gold)!important}
+.qm-login-sec{margin-top:10px;color:var(--mut);font-size:12px;display:flex;align-items:center;gap:6px}
+
+/* Shell */
+.qm-shell{display:grid;grid-template-columns:264px 1fr;min-height:100vh;min-height:100dvh}
+.qm-sidebar{background:linear-gradient(180deg,var(--bg2),var(--bg));border-inline-end:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px;position:sticky;top:0;height:100vh;height:100dvh}
+.qm-brand{display:flex;align-items:center;gap:11px;padding:6px 8px 18px}
+.qm-brand svg{color:var(--gold);filter:drop-shadow(0 4px 14px rgba(232,184,75,.4))}
+.qm-brand b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.qm-brand small{color:var(--gold-deep);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.qm-brand.big b{font-size:22px}.qm-brand.big{padding-bottom:6px}
+.qm-nav{display:flex;flex-direction:column;gap:3px;flex:1;overflow:auto}
+.qm-nav-item{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:11px;color:var(--mut);background:none;border:none;cursor:pointer;font-size:13.5px;font-weight:600;text-align:start;transition:.16s;position:relative}
+.qm-nav-item svg{flex-shrink:0}
+.qm-nav-item:hover{color:var(--ink);background:var(--panel)}
+.qm-nav-item.active{color:var(--bg);background:linear-gradient(135deg,var(--gold-2),var(--gold));box-shadow:0 8px 22px rgba(232,184,75,.28)}
+.qm-nav-arrow{margin-inline-start:auto}
+.qm-sidebar-foot{border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
+.qm-user-cell{display:flex;align-items:center;gap:10px}
+.qm-avatar{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:14px;flex-shrink:0}
+.qm-avatar.sm{width:32px;height:32px;font-size:12px;border-radius:9px}
+.qm-user-cell b{font-size:13px;display:block}.qm-user-cell small{color:var(--mut);font-size:11px}
+.qm-logout{margin-top:12px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;background:var(--panel);border:1px solid var(--line);color:var(--mut);border-radius:11px;cursor:pointer;font-size:13px;font-weight:600;transition:.16s}
+.qm-logout:hover{color:var(--red);border-color:var(--red)}
+
+/* Topbar */
+.qm-main{min-width:0;display:flex;flex-direction:column}
+.qm-topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:14px clamp(16px,3vw,28px);background:rgba(11,11,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.qm-search{flex:1;max-width:480px;display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 13px;color:var(--mut)}
+.qm-search input{flex:1;background:none;border:none;outline:none;color:var(--ink);font-size:13.5px;font-family:inherit}
+.qm-search.sm{max-width:320px}
+.qm-top-actions{display:flex;align-items:center;gap:9px;margin-inline-start:auto}
+.qm-branch-sel,.qm-input.sm{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:9px 12px;font-size:13px;font-family:inherit;cursor:pointer;outline:none}
+.qm-icon-btn{position:relative;width:40px;height:40px;border-radius:11px;background:var(--panel);border:1px solid var(--line);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:.16s}
+.qm-icon-btn:hover{border-color:var(--gold-deep);color:var(--gold)}
+.qm-icon-btn.sm{width:32px;height:32px;border-radius:9px}
+.qm-lang-tag{position:absolute;bottom:3px;inset-inline-end:4px;font-size:8px;font-weight:800;color:var(--gold)}
+.qm-dot{position:absolute;top:-4px;inset-inline-end:-4px;background:var(--red);color:#fff;font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.qm-notif-wrap{position:relative}
+.qm-notif-pop{position:absolute;top:48px;inset-inline-end:0;width:300px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;z-index:50;animation:pop .16s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.qm-notif-head{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-bottom:1px solid var(--line)}
+.qm-notif-head button{background:none;border:none;color:var(--gold);font-size:12px;cursor:pointer;font-family:inherit}
+.qm-notif-item{display:flex;align-items:center;gap:10px;padding:12px 15px;font-size:13px;border-bottom:1px solid var(--line)}
+.qm-dot-tone{width:8px;height:8px;border-radius:50%}
+.tone-amber{background:var(--amber)!important}.tone-gold{background:var(--gold)!important}.tone-green{background:var(--green)!important}.tone-red{background:var(--red)!important}.tone-blue{background:var(--blue)!important}
+
+/* Content / pages */
+.qm-content{padding:clamp(16px,3vw,30px);flex:1}
+.qm-page{display:flex;flex-direction:column;gap:18px;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.qm-page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.qm-page-head h1{font-size:clamp(20px,3vw,27px)}
+.qm-row-btns{display:flex;gap:8px;flex-wrap:wrap}
+.qm-gold-ticker{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.qm-gold-ticker svg{color:var(--gold)}
+.qm-gold-ticker b{font-size:12.5px;font-weight:700}
+
+/* Grids */
+.qm-grid{display:grid;gap:14px}
+.qm-grid-4{grid-template-columns:repeat(4,1fr)}
+.qm-grid-3{grid-template-columns:repeat(3,1fr)}
+.qm-grid-2{grid-template-columns:1fr 1fr}
+.qm-grid-3-main{grid-template-columns:1.6fr 1fr}
+
+/* Cards & stats */
+.qm-card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.qm-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.qm-card-head h3{font-size:14px;display:flex;align-items:center;gap:8px}
+.qm-card-head h3 svg{color:var(--gold)}
+.qm-stat{padding:16px 17px;position:relative;overflow:hidden}
+.qm-stat::after{content:"";position:absolute;inset-inline-end:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(232,184,75,.07),transparent 70%)}
+.qm-stat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.qm-stat-ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center}
+.qm-stat-ico.tone-gold{background:rgba(232,184,75,.13);color:var(--gold)}
+.qm-stat-ico.tone-green{background:rgba(111,207,151,.13);color:var(--green)}
+.qm-stat-ico.tone-blue{background:rgba(86,204,242,.13);color:var(--blue)}
+.qm-stat-ico.tone-red{background:rgba(235,87,87,.13);color:var(--red)}
+.qm-trend{display:flex;align-items:center;gap:2px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px}
+.qm-trend.up{color:var(--green);background:rgba(111,207,151,.1)}
+.qm-trend.down{color:var(--red);background:rgba(235,87,87,.1)}
+.qm-stat-val{font-size:23px;font-weight:800;letter-spacing:-.02em}
+.qm-stat-label{color:var(--mut);font-size:12.5px;margin-top:3px}
+.qm-stat-sub{color:var(--gold-deep);font-size:11.5px;margin-top:5px;font-weight:600}
+
+/* Badges & buttons */
+.qm-badge{font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px}
+.qm-badge.tone-green{background:rgba(111,207,151,.14);color:var(--green)}
+.qm-badge.tone-amber{background:rgba(242,201,76,.14);color:var(--amber)}
+.qm-badge.tone-red{background:rgba(235,87,87,.14);color:var(--red)}
+.qm-badge.tone-gold{background:rgba(232,184,75,.14);color:var(--gold)}
+.qm-btn{display:inline-flex;align-items:center;gap:7px;border:none;border-radius:11px;padding:10px 16px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:.16s;white-space:nowrap}
+.qm-btn.primary{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--bg);box-shadow:0 8px 22px rgba(232,184,75,.26)}
+.qm-btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(232,184,75,.36)}
+.qm-btn.ghost{background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+.qm-btn.ghost:hover{border-color:var(--gold-deep);color:var(--gold)}
+.qm-btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important}
+
+/* Charts */
+.qm-bars{display:flex;align-items:flex-end;gap:10px;padding-top:8px}
+.qm-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+.qm-bar{width:100%;max-width:34px;border-radius:7px 7px 0 0;min-height:6px;transition:.3s}
+.qm-bar-col span{font-size:11px;color:var(--mut)}
+.qm-donut-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center}
+.qm-donut{border-radius:50%;display:grid;place-items:center;position:relative}
+.qm-donut-hole{width:64%;height:64%;background:var(--bg2);border-radius:50%;display:grid;place-items:center;flex-direction:column}
+.qm-donut-hole span{font-size:19px;font-weight:800}.qm-donut-hole small{color:var(--mut);font-size:11px}
+.qm-donut-legend{display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:var(--mut)}
+.qm-donut-legend div{display:flex;align-items:center;gap:8px}
+.qm-donut-legend i{width:11px;height:11px;border-radius:4px}
+
+/* Movement / tx */
+.qm-move{display:flex;flex-direction:column;gap:1px;background:var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.qm-move-row{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;background:var(--panel2);font-size:13px}
+.qm-move-row span{display:flex;align-items:center;gap:8px;color:var(--mut)}
+.qm-move-row.in span svg{color:var(--green)}.qm-move-row.out span svg{color:var(--red)}
+.qm-move-row b{font-size:14px;font-weight:700}
+.qm-mini-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qm-mini-cards div{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:12px}
+.qm-mini-cards small{color:var(--mut);font-size:11px;display:block}
+.qm-mini-cards b{font-size:16px;font-weight:800;margin-top:4px;display:block;color:var(--gold)}
+.qm-tx-list{display:flex;flex-direction:column;gap:3px}
+.qm-tx{display:flex;align-items:center;gap:12px;padding:11px 8px;border-radius:11px;transition:.14s}
+.qm-tx:hover{background:var(--panel2)}
+.qm-tx-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex-shrink:0}
+.qm-tx-ico.sale{background:rgba(111,207,151,.13);color:var(--green)}
+.qm-tx-ico.pur{background:rgba(86,204,242,.13);color:var(--blue)}
+.qm-tx-mid{flex:1;min-width:0}.qm-tx-mid b{font-size:13px;display:block}.qm-tx-mid small{color:var(--mut);font-size:11.5px}
+.qm-tx-amt{font-weight:800;font-size:13.5px;white-space:nowrap}
+
+/* Tables */
+.qm-tablecard{padding:0;overflow:hidden}
+.qm-table-toolbar{padding:14px 16px;border-bottom:1px solid var(--line)}
+.qm-table-wrap{overflow-x:auto}
+.qm-table{width:100%;border-collapse:collapse;font-size:13px}
+.qm-table thead th{text-align:start;padding:13px 16px;color:var(--mut);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--line);white-space:nowrap}
+.qm-table tbody td{padding:13px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+.qm-table tbody tr:last-child td{border-bottom:none}
+.qm-table tbody tr:hover{background:var(--panel2)}
+.qm-table.compact td,.qm-table.compact th{padding:9px 12px}
+.qm-karat{font-size:11.5px;font-weight:800;border:1px solid;border-radius:7px;padding:2px 7px}
+
+/* Forms / modal */
+.qm-modal-bg{position:fixed;inset:0;background:rgba(5,5,8,.72);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:100;padding:20px;animation:fade .18s}
+.qm-modal{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:20px;width:100%;max-width:480px;max-height:92vh;overflow:auto;box-shadow:var(--shadow);animation:pop .2s ease}
+.qm-modal.wide{max-width:720px}
+.qm-modal-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:2}
+.qm-modal-head h3{font-size:16px}
+.qm-modal-body{padding:22px}
+.qm-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.qm-form-grid.three{grid-template-columns:1fr 1fr 1fr}
+.qm-field{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--mut);font-weight:600}
+.qm-input{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);font-size:13.5px;font-family:inherit;outline:none;transition:.14s;width:100%}
+.qm-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,184,75,.12)}
+.qm-input.mini{width:64px;padding:6px 8px}.qm-input.mini.wide{width:130px}
+select.qm-input{cursor:pointer}
+.qm-modal-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.qm-sale-add{display:flex;gap:10px;margin:16px 0}
+.qm-sale-add select{flex:1}
+.qm-empty{text-align:center;color:var(--mut);padding:28px;font-size:13px;border:1px dashed var(--line);border-radius:12px;margin:6px 0}
+.qm-empty.sm{padding:16px}
+.qm-switch{display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;color:var(--ink);font-weight:600}
+.qm-switch input{accent-color:var(--gold);width:16px;height:16px}
+.qm-totals{margin-top:16px;background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:14px 16px;display:flex;flex-direction:column;gap:9px}
+.qm-totals div{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.qm-totals div b{color:var(--ink);font-weight:700}
+.qm-totals .grand{border-top:1px solid var(--line);padding-top:11px;margin-top:3px;font-size:15px}
+.qm-totals .grand b{font-size:18px;font-weight:800}
+
+/* Recon */
+.qm-recon-rows{display:flex;flex-direction:column;gap:2px}
+.qm-recon-rows>div{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--panel2);font-size:13px;color:var(--mut)}
+.qm-recon-rows>div:first-child{border-radius:11px 11px 0 0}
+.qm-recon-rows>div:last-child{border-radius:0 0 11px 11px}
+.qm-recon-rows b{color:var(--ink);font-weight:700;font-size:14px}
+.qm-recon-rows .hl{background:rgba(232,184,75,.08)}
+.qm-reconciled{margin-top:12px;display:flex;align-items:center;gap:8px;color:var(--green);font-size:13px;font-weight:700;background:rgba(111,207,151,.1);padding:11px 14px;border-radius:11px}
+
+/* Rank / branches / perms */
+.qm-rank{display:flex;flex-direction:column;gap:4px}
+.qm-rank-row{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:11px}
+.qm-rank-row:hover{background:var(--panel2)}
+.qm-rank-n{width:26px;height:26px;border-radius:8px;background:var(--panel2);color:var(--gold);font-weight:800;display:grid;place-items:center;font-size:12px}
+.qm-rank-mid{flex:1}.qm-rank-mid b{font-size:13px;display:block}.qm-rank-mid small{color:var(--mut);font-size:11px}
+.qm-branch-head{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.qm-branch-head svg{color:var(--gold)}.qm-branch-head h3{font-size:15px}
+.qm-branch-stats{display:flex;flex-direction:column;gap:1px;background:var(--line);border-radius:12px;overflow:hidden}
+.qm-branch-stats div{display:flex;justify-content:space-between;padding:12px 14px;background:var(--panel2);font-size:13px}
+.qm-branch-stats small{color:var(--mut)}.qm-branch-stats b{font-weight:700}
+.qm-perm-chips{display:flex;gap:6px;flex-wrap:wrap}
+.qm-perm{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:7px;background:var(--bg2);color:var(--mut);border:1px solid var(--line);text-transform:uppercase;opacity:.45}
+.qm-perm.on{opacity:1;background:rgba(232,184,75,.12);color:var(--gold);border-color:transparent}
+
+/* Receipt */
+.qm-receipt-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.qm-seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.qm-seg button{background:none;border:none;color:var(--mut);padding:8px 16px;cursor:pointer;font-size:13px;font-weight:700;font-family:inherit}
+.qm-seg button.on{background:var(--gold);color:var(--bg)}
+.qm-receipt-stage{display:grid;place-items:center;background:#2a2a2a;border-radius:14px;padding:22px}
+.qm-receipt{background:#fff;color:#111;font-family:'JetBrains Mono','Courier New',monospace;padding:16px 14px;font-size:12px;line-height:1.5}
+.qm-receipt.w58{width:230px}.qm-receipt.w80{width:300px}
+.qm-r-logo{text-align:center;color:var(--gold-deep)}.qm-r-logo svg{color:#caa23a}
+.qm-r-store{text-align:center;font-weight:800;font-size:16px;margin-top:4px}
+.qm-r-sub{text-align:center;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#888;margin-bottom:8px}
+.qm-r-line{border-top:2px solid #111;margin:8px 0}.qm-r-line.dash{border-top:1px dashed #999}
+.qm-r-row{display:flex;justify-content:space-between;margin:3px 0}
+.qm-r-row.sm{font-size:11px;color:#444}
+.qm-r-item{margin:6px 0}.qm-r-item-name{font-weight:700}
+.qm-r-total{display:flex;justify-content:space-between;font-size:15px;font-weight:800;margin:8px 0;border-top:2px solid #111;border-bottom:2px solid #111;padding:6px 0}
+.qm-r-qr{text-align:center;margin:10px 0;color:#111}
+.qm-r-thanks{text-align:center;font-weight:700;margin-top:6px}
+.qm-r-foot{text-align:center;font-size:9px;color:#888;margin-top:6px}
+
+/* gold price + alert + branch tag */
+.qm-alert-bar{display:flex;align-items:center;gap:9px;background:rgba(242,201,76,.1);border:1px solid rgba(242,201,76,.35);color:var(--amber);border-radius:13px;padding:13px 16px;font-size:13.5px;font-weight:600;cursor:pointer;transition:.16s}
+.qm-alert-bar:hover{background:rgba(242,201,76,.16)}
+.qm-alert-arrow{margin-inline-start:auto}
+.qm-gp-card{display:flex;flex-direction:column;gap:12px}
+.qm-gp-head{display:flex;justify-content:space-between;align-items:center}
+.qm-karat.lg{font-size:16px;padding:5px 12px;border-radius:9px}
+.qm-input.lg{font-size:20px;font-weight:800;padding:14px;text-align:center}
+.qm-gp-now{text-align:center;color:var(--gold);font-size:13px;font-weight:700;background:var(--panel2);border-radius:10px;padding:9px}
+.qm-branch-tag{display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:9px 13px;font-size:13px;font-weight:600;color:var(--gold)}
+/* barcode */
+.qm-barcode{display:flex;flex-direction:column;align-items:center;gap:3px}
+.qm-barcode-bars{display:flex;align-items:stretch;gap:0;background:#fff;padding:3px 4px;border-radius:3px}
+.qm-barcode-bars span{display:block}
+.qm-barcode-num{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;color:#111}
+.qm-cell-barcode{cursor:pointer;display:inline-block;padding:4px;border-radius:8px;transition:.14s}
+.qm-cell-barcode:hover{background:var(--panel2);transform:scale(1.04)}
+.qm-mono.sm{font-size:10px;margin-top:2px}
+.qm-row-actions{display:flex;gap:6px}
+/* scan box */
+.qm-scan-box{margin:6px 0 14px}
+.qm-scan-field{display:flex;gap:10px;align-items:stretch}
+.qm-scan-ico{display:grid;place-items:center;width:46px;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--bg);border-radius:11px;flex-shrink:0}
+.qm-scan-input{flex:1;background:var(--bg2);border:2px solid var(--gold-deep);border-radius:11px;padding:12px 14px;color:var(--ink);font-size:15px;font-family:'JetBrains Mono',monospace;outline:none;letter-spacing:1px;transition:.14s}
+.qm-scan-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,184,75,.16)}
+.qm-scan-msg{margin-top:9px;padding:9px 13px;border-radius:10px;font-size:13px;font-weight:600;animation:pop .18s}
+.qm-scan-msg.ok{background:rgba(111,207,151,.12);color:var(--green)}
+.qm-scan-msg.err{background:rgba(235,87,87,.12);color:var(--red)}
+/* gold label */
+.qm-label-stage{display:grid;place-items:center;background:#2a2a2a;border-radius:14px;padding:22px}
+.qm-gold-label{background:#fff;color:#111;width:230px;padding:12px 14px;border-radius:6px;display:flex;flex-direction:column;gap:7px;align-items:center}
+.qm-gold-label-top{display:flex;justify-content:space-between;width:100%;font-size:12px;font-weight:800}
+.qm-gold-label-name{font-size:12px;font-weight:600;text-align:center}
+.qm-gold-label-row{display:flex;justify-content:space-between;width:100%;font-size:12px;font-weight:700;border-top:1px dashed #bbb;padding-top:6px}
+.qm-calc{margin-top:16px;background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:14px 16px;display:flex;flex-direction:column;gap:9px}
+.qm-calc-row{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.qm-calc-row b{color:var(--ink);font-weight:700}
+.qm-calc-row.grand{border-top:1px solid var(--line);padding-top:11px;margin-top:3px;font-size:15px}
+.qm-calc-row.grand b{font-size:18px;font-weight:800}
+
+/* responsive */
+.only-mobile{display:none}
+@media(max-width:1100px){.qm-grid-4{grid-template-columns:1fr 1fr}.qm-grid-3-main,.qm-grid-3{grid-template-columns:1fr}.qm-grid-2{grid-template-columns:1fr}}
+@media(max-width:820px){
+  .qm-shell{grid-template-columns:1fr}
+  .qm-sidebar{position:fixed;inset-inline-start:0;top:0;z-index:90;width:268px;transform:translateX(-100%);transition:.25s}
+  [dir=rtl] .qm-sidebar{transform:translateX(100%)}
+  .sb-open .qm-sidebar{transform:none}
+  .qm-sb-scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:85}
+  .only-mobile{display:grid}
+  .qm-login{grid-template-columns:1fr}.qm-login-art{display:none}
+  .qm-branch-sel{max-width:120px}
+}
+@media(max-width:560px){.qm-grid-4{grid-template-columns:1fr}.qm-form-grid,.qm-form-grid.three{grid-template-columns:1fr}.qm-search{display:none}}
+
+/* mobile safe-area + overflow */
+html,body{overflow-x:hidden}
+.qm-topbar{padding-top:max(14px,env(safe-area-inset-top))}
+.qm-sidebar{padding-top:max(18px,env(safe-area-inset-top))}
+@supports(-webkit-touch-callout:none){
+  .qm-content{padding-bottom:max(30px,env(safe-area-inset-bottom))}
+}
+
+/* print */
+@media print{
+  body *{visibility:hidden}
+  .qm-receipt,.qm-receipt *{visibility:visible}
+  .qm-receipt{position:fixed;inset-inline-start:0;top:0}
+  .qm-gold-label,.qm-gold-label *{visibility:visible}
+  .qm-gold-label{position:fixed;inset-inline-start:0;top:0}
+  #qm-close,#qm-close *{visibility:visible}
+}
+`}</style>);
+}
+
+
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+var __ld=document.getElementById('__loading'); if(__ld) __ld.style.display='none';
+
+</script>
+</body>
+</html>
